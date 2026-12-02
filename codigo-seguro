@@ -1,0 +1,226 @@
+
+---
+name: codigo-seguro
+description: Provides secure coding guidance and security review practices for Java and .NET implementations. Use when developing or reviewing code to prevent vulnerabilities, protect sensitive information, and ensure compliance with security requirements defined in the project constitution and current requirement.
+---
+
+# Código Seguro
+
+## 1. Objetivo
+
+Guiar el desarrollo y la revisión de código para garantizar que las nuevas implementaciones sean seguras, prevenir vulnerabilidades y cumplir con los estándares de seguridad establecidos en la constitución del proyecto y en el requerimiento actual.
+
+Esta Skill debe proporcionar criterios y buenas prácticas de seguridad aplicables a los lenguajes y tecnologías utilizados, especialmente Java y .NET.
+
+Su objetivo es prevenir que el código nuevo introduzca vulnerabilidades, exponga información sensible o comprometa la seguridad de la aplicación.
+
+## 2. Principios Fundamentales
+
+### 2.1 Cumplimiento de Estándares de Seguridad
+
+- Cumplir obligatoriamente los estándares y políticas de seguridad definidos en la constitución del proyecto.
+- Respetar los requisitos de seguridad específicos del requerimiento actual.
+- Aplicar las buenas prácticas de seguridad correspondientes al lenguaje, framework y tecnologías utilizadas.
+- Ante cualquier conflicto, prevalecen los estándares de seguridad obligatorios de la organización y la constitución del proyecto.
+- No asumir que una implementación es segura únicamente porque funciona correctamente.
+
+### 2.2 Seguridad desde el Desarrollo
+
+La seguridad debe considerarse desde el inicio de la implementación y no únicamente durante una revisión posterior.
+
+- Prevenir vulnerabilidades antes de introducirlas en el código.
+- Validar correctamente los datos de entrada.
+- Proteger la información sensible.
+- Utilizar mecanismos seguros proporcionados por el lenguaje y framework.
+- Evitar soluciones que introduzcan riesgos de seguridad innecesarios.
+
+### 2.3 Principio de Mínima Exposición
+
+- No exponer contraseñas, tokens, credenciales, secretos ni información sensible.
+- No devolver información interna o confidencial en las respuestas de la API.
+- Evitar incluir información sensible en logs, excepciones o mensajes de error.
+- Exponer únicamente la información estrictamente necesaria para cada operación.
+- No revelar detalles internos de infraestructura, consultas, configuraciones o implementación que puedan facilitar ataques.
+
+### 2.4 Defensa en Profundidad
+
+No depender de una única validación o mecanismo de protección.
+
+- Aplicar controles de seguridad en las capas correspondientes.
+- No confiar exclusivamente en validaciones realizadas por el frontend.
+- Verificar los permisos y las condiciones de acceso en el backend.
+- Utilizar mecanismos de protección adecuados para cada tipo de vulnerabilidad.
+
+## 3. Buenas Prácticas de Desarrollo Seguro
+
+Estas prácticas deben orientar al Developer durante la implementación, considerando las capacidades y características del lenguaje utilizado.
+
+### 3.1 Prevención de Inyección SQL
+
+- Utilizar consultas parametrizadas y mecanismos seguros de acceso a datos.
+- Evitar concatenar valores proporcionados por usuarios directamente en consultas SQL.
+- No construir consultas dinámicas utilizando entradas externas sin mecanismos seguros de parametrización o validación.
+- Utilizar correctamente los mecanismos de seguridad de ORM y herramientas de acceso a datos.
+- Validar los valores de entrada antes de utilizarlos en operaciones de persistencia.
+
+### 3.2 Validación de Entradas
+
+- Validar todos los datos provenientes de fuentes externas o no confiables.
+- Aplicar validaciones de tipo, formato, longitud, rango y valores permitidos.
+- Utilizar listas de valores permitidos cuando corresponda.
+- Evitar confiar en datos únicamente porque fueron enviados desde una aplicación interna o frontend.
+- Prevenir vulnerabilidades relacionadas con entradas maliciosas o manipuladas.
+
+### 3.3 Manejo Seguro de Excepciones y Logs
+
+- No exponer stack traces, detalles internos ni información sensible en respuestas destinadas al cliente.
+- Evitar registrar contraseñas, tokens, credenciales, datos financieros o información confidencial.
+- Utilizar mensajes de error controlados que no revelen detalles internos de la aplicación.
+- Registrar información suficiente para diagnosticar problemas sin comprometer la seguridad.
+- Utilizar mecanismos de logging estructurado cuando estén disponibles.
+- Mantener separados los mensajes de error internos y los mensajes que recibe el consumidor de la aplicación.
+
+### 3.4 Autenticación y Autorización
+
+- Aplicar correctamente los mecanismos de autenticación establecidos por el proyecto.
+- Verificar que cada operación esté protegida según los permisos requeridos.
+- No confiar únicamente en identificadores o permisos enviados por el cliente.
+- Prevenir accesos no autorizados a recursos o información de otros usuarios.
+- Respetar el principio de mínimo privilegio.
+- Evitar implementar mecanismos propios de autenticación o autorización cuando el proyecto ya dispone de mecanismos establecidos.
+
+### 3.5 Protección de Información Sensible
+
+- No incluir secretos, credenciales ni claves directamente en el código fuente.
+- Utilizar los mecanismos seguros de configuración y gestión de secretos establecidos por el proyecto.
+- Evitar devolver propiedades internas o sensibles de las entidades.
+- Aplicar mecanismos adecuados de protección para información confidencial.
+- No almacenar contraseñas en texto plano.
+- Utilizar mecanismos criptográficos seguros y apropiados cuando el requerimiento involucre información que deba protegerse.
+
+### 3.6 Otras Vulnerabilidades de Seguridad
+
+Identificar y prevenir vulnerabilidades adicionales que puedan estar relacionadas con la implementación, incluyendo, pero no limitándose a:
+
+- Cross-Site Scripting (XSS).
+- Cross-Site Request Forgery (CSRF), cuando aplique.
+- Insecure Direct Object Reference (IDOR).
+- Broken Access Control.
+- Server-Side Request Forgery (SSRF).
+- Path Traversal.
+- Insecure Deserialization.
+- Uso inseguro de criptografía.
+- Exposición de información sensible.
+- Configuraciones inseguras.
+- Dependencias utilizadas de manera vulnerable o insegura.
+
+La protección debe aplicarse según el contexto de la funcionalidad implementada y las tecnologías utilizadas.
+
+## 4. Revisión de Seguridad del Código
+
+Esta sección establece los criterios que deben seguir Architect y Code Review al revisar la implementación.
+
+### 4.1 Alcance de la Revisión
+
+La revisión debe limitarse exclusivamente al código nuevo desarrollado para el requerimiento actual.
+
+- Revisar únicamente los archivos, métodos, clases, componentes y configuraciones creados o modificados por el Developer para este requerimiento.
+- Identificar los cambios realizados y concentrar el análisis de seguridad en ellos.
+- Considerar el contexto necesario para comprender cómo interactúan esos cambios con el sistema, sin extender la revisión a código no relacionado.
+- No realizar auditorías generales de seguridad del proyecto.
+- No analizar ni reportar vulnerabilidades preexistentes en código que no forma parte de la implementación actual.
+- No solicitar refactorizaciones ni modificaciones de componentes ajenos al requerimiento.
+
+**Regla obligatoria:** No ampliar el alcance de la revisión más allá de la implementación nueva o modificada para el requerimiento actual.
+
+### 4.2 Criterios de Revisión
+
+Verificar que el código implementado:
+
+- Cumpla los estándares de seguridad de la constitución y del requerimiento.
+- No introduzca vulnerabilidades conocidas.
+- Proteja correctamente la información sensible.
+- Valide y procese de forma segura las entradas externas.
+- Utilice mecanismos seguros para consultas y operaciones de persistencia.
+- Maneje correctamente excepciones y registros.
+- Aplique los controles de autenticación y autorización correspondientes.
+- No exponga información interna innecesaria.
+- Utilice adecuadamente las capacidades de seguridad del lenguaje y framework.
+- No introduzca configuraciones o dependencias inseguras como parte del cambio.
+
+### 4.3 Identificación de Vulnerabilidades
+
+Cuando se identifique un posible problema de seguridad:
+
+- Describir claramente la vulnerabilidad.
+- Identificar el archivo, método o componente afectado.
+- Explicar cómo la implementación puede ser explotada o qué riesgo representa.
+- Indicar su posible impacto.
+- Proponer una solución concreta y segura.
+- Priorizar los problemas según su nivel de riesgo.
+
+No reportar vulnerabilidades hipotéticas sin una justificación técnica suficiente. Diferenciar entre vulnerabilidades confirmadas, riesgos potenciales y recomendaciones preventivas.
+
+### 4.4 Validación de Correcciones
+
+Cuando se realicen correcciones de seguridad:
+
+- Verificar que la solución elimine la vulnerabilidad identificada.
+- Comprobar que la corrección no introduzca nuevos riesgos de seguridad.
+- Confirmar que se mantenga el comportamiento funcional esperado.
+- Mantener las correcciones dentro del alcance del requerimiento actual.
+
+## 5. Responsabilidades según el Agente
+
+Esta Skill puede ser utilizada por Developer, Architect y Code Review, respetando las responsabilidades propias de cada agente.
+
+### Developer
+
+Debe utilizar esta Skill durante la implementación para:
+
+- Aplicar buenas prácticas de desarrollo seguro.
+- Prevenir vulnerabilidades en el código nuevo.
+- Proteger información sensible.
+- Evitar exposiciones innecesarias en respuestas, excepciones y logs.
+- Utilizar mecanismos seguros del lenguaje y framework.
+- Cumplir los estándares de seguridad del proyecto y del requerimiento.
+
+### Architect
+
+Debe utilizar esta Skill para:
+
+- Revisar la seguridad de la implementación nueva del requerimiento.
+- Identificar riesgos y vulnerabilidades introducidos por los cambios.
+- Verificar el cumplimiento de los estándares de seguridad.
+- Comunicar los hallazgos y recomendaciones de seguridad correspondientes.
+
+### Code Review
+
+Debe utilizar esta Skill para:
+
+- Revisar el código nuevo desde la perspectiva de seguridad.
+- Detectar implementaciones inseguras y posibles vulnerabilidades.
+- Verificar el cumplimiento de las políticas y estándares establecidos.
+- Reportar hallazgos con evidencia técnica y recomendaciones concretas.
+
+## 6. Restricciones
+
+- Esta Skill se limita exclusivamente a la seguridad del código implementado para el requerimiento actual.
+- No debe realizar análisis general de la arquitectura del proyecto.
+- No debe realizar análisis funcional ni redefinir los requerimientos.
+- No debe implementar funcionalidades ni modificar código por cuenta propia.
+- No debe ejecutar ni definir pruebas; esa responsabilidad corresponde al agente de Testing.
+- No debe realizar auditorías generales del proyecto.
+- No debe reportar problemas preexistentes en código ajeno al requerimiento actual.
+- No debe solicitar cambios fuera del alcance de la implementación actual.
+
+## 7. Resultado Esperado
+
+El uso de esta Skill debe contribuir a que:
+
+- El Developer produzca código seguro desde su implementación inicial.
+- Architect y Code Review puedan identificar vulnerabilidades introducidas por los cambios del requerimiento.
+- La implementación cumpla los estándares de seguridad establecidos.
+- Se proteja adecuadamente la información sensible.
+- Se reduzca el riesgo de introducir vulnerabilidades en el sistema.
+- Las observaciones y correcciones de seguridad permanezcan dentro del alcance del requerimiento actual.
