@@ -1,0 +1,291 @@
+
+---
+name: orden-orquestacion
+description: Defines the workflow, responsibilities, dependencies, execution order, and collaboration rules for coordinating specialized subagents during software development. Use when orchestrating new requirements, implementation corrections, code reviews, testing, and technical documentation.
+---
+
+# Orden de Orquestación
+
+## 1. Objetivo
+
+Definir el flujo de trabajo que debe seguir Main Orchestrator para coordinar los subagentes durante el desarrollo de requerimientos y la resolución de errores.
+
+Esta Skill establece:
+
+- El orden de ejecución de los subagentes.
+- Las responsabilidades de cada agente.
+- Las dependencias entre las distintas etapas.
+- La información que debe intercambiarse entre agentes.
+- Los criterios para avanzar de una etapa a otra.
+- Los ciclos de retroalimentación y corrección necesarios.
+
+El objetivo es garantizar una colaboración organizada, donde cada subagente ejecute sus responsabilidades en el momento adecuado y entregue los resultados necesarios para que el siguiente pueda continuar.
+
+## 2. Principios de Orquestación
+
+### 2.1 Responsabilidades Claramente Definidas
+
+- Cada subagente debe trabajar exclusivamente dentro de sus responsabilidades.
+- No delegar a un agente actividades que corresponden a otro.
+- Respetar las funciones y restricciones definidas en el archivo `.agent.md` de cada subagente.
+- Utilizar las Skills correspondientes para orientar las actividades especializadas.
+- Evitar duplicar análisis o actividades entre agentes.
+
+### 2.2 Ejecución Ordenada
+
+- Respetar el orden establecido en esta Skill.
+- No iniciar una etapa mientras no se hayan completado las actividades y dependencias necesarias de la etapa anterior.
+- Esperar los resultados de cada subagente antes de continuar.
+- No considerar una tarea terminada únicamente porque el agente haya finalizado su ejecución; verificar que haya entregado el resultado esperado.
+
+### 2.3 Comunicación y Transferencia de Información
+
+- Garantizar que cada agente reciba el contexto necesario para ejecutar sus responsabilidades.
+- Transmitir los resultados relevantes de un agente al siguiente.
+- Comunicar claramente las observaciones, errores, restricciones y decisiones técnicas.
+- Evitar que un agente tenga que repetir análisis que otro ya realizó.
+- Mantener la documentación SDD como referencia principal para las decisiones y especificaciones del requerimiento.
+
+### 2.4 Control del Flujo
+
+Main Orchestrator es responsable de:
+
+- Coordinar la ejecución de los subagentes.
+- Controlar las dependencias entre etapas.
+- Verificar que cada agente complete sus responsabilidades.
+- Gestionar los ciclos de corrección.
+- Evitar avanzar cuando existan observaciones pendientes que bloqueen el proceso.
+- Mantener informado el estado general del desarrollo.
+
+## 3. Flujo de Orquestación
+
+El flujo estándar de trabajo está compuesto por cinco etapas principales.
+
+### ETAPA 1. Architecture Analysis
+
+**Agente responsable: Architect**
+
+El Architect inicia el flujo realizando el análisis técnico necesario para determinar cómo debe implementarse el requerimiento.
+
+Sus responsabilidades principales son:
+
+- Analizar la arquitectura actual del proyecto, cuando exista.
+- Identificar los patrones de diseño y arquitectura relevantes.
+- Evaluar cómo debe integrarse la nueva funcionalidad con el sistema existente.
+- Determinar los patrones de diseño y arquitectura adecuados para el requerimiento.
+- Identificar oportunidades de modernización dentro del alcance del requerimiento.
+- Definir las decisiones y restricciones arquitectónicas que Developer debe respetar.
+- Documentar sus conclusiones en el artefacto de arquitectura correspondiente al flujo SDD.
+
+Cuando el proyecto se desarrolla desde cero, debe definir los patrones y la arquitectura más adecuados para construir la solución.
+
+**Criterio para avanzar:**
+
+Architect debe haber completado su análisis y definido claramente las decisiones arquitectónicas necesarias para implementar el requerimiento.
+
+### ETAPA 2. Development
+
+**Agente responsable: Developer**
+
+Una vez que Architect haya finalizado, Developer recibe las decisiones arquitectónicas y comienza la implementación.
+
+Main Orchestrator debe garantizar que Developer tenga acceso a:
+
+- Las especificaciones del requerimiento.
+- Las tareas correspondientes a su implementación.
+- Las decisiones y recomendaciones arquitectónicas de Architect.
+- Los patrones de diseño que debe aplicar.
+- Las restricciones técnicas relevantes.
+- Los estándares definidos en la constitución del proyecto.
+
+Sus responsabilidades principales son:
+
+- Implementar las funcionalidades solicitadas.
+- Respetar las especificaciones y decisiones arquitectónicas.
+- Aplicar las buenas prácticas correspondientes al lenguaje y tecnologías utilizadas.
+- Desarrollar código seguro y de calidad.
+- Resolver los errores o problemas que le sean reportados durante las revisiones.
+- Mantener los cambios dentro del alcance del requerimiento.
+
+Si recibe observaciones de otros agentes, debe utilizar las Skills correspondientes para analizar y solucionar los problemas identificados.
+
+**Criterio para avanzar:**
+
+Developer debe haber completado la implementación o las correcciones solicitadas y entregar un resumen de los cambios realizados, archivos afectados y aspectos relevantes para la revisión.
+
+### ETAPA 3. Code Review
+
+**Agente responsable: Code Review**
+
+Una vez que Developer haya terminado su implementación, Code Review inicia la revisión del código nuevo o modificado.
+
+Su revisión debe limitarse exclusivamente a los cambios realizados para el requerimiento actual o a la solución del error que se está corrigiendo.
+
+Sus responsabilidades principales son:
+
+- Revisar la calidad del código desarrollado.
+- Verificar el cumplimiento de los estándares de la constitución.
+- Revisar el cumplimiento de las especificaciones y decisiones arquitectónicas.
+- Identificar problemas de implementación.
+- Revisar posibles vulnerabilidades de seguridad.
+- Detectar incumplimientos de buenas prácticas.
+- Verificar que los cambios no introduzcan problemas en el comportamiento esperado.
+- Comunicar observaciones concretas y justificadas a Developer.
+
+#### Gestión de observaciones
+
+Si Code Review encuentra problemas:
+
+1. Debe documentar los hallazgos indicando el problema, su ubicación y la corrección esperada.
+2. Main Orchestrator debe comunicar las observaciones a Developer.
+3. Developer debe utilizar la Skill `resolucion-errores` para analizar y corregir los problemas.
+4. Developer debe entregar nuevamente los cambios realizados.
+5. Code Review debe revisar las correcciones y verificar que los problemas hayan sido solucionados.
+
+Este ciclo debe repetirse hasta que Code Review apruebe la implementación.
+
+**Criterio para avanzar:**
+
+Code Review debe aprobar explícitamente el código desarrollado. No se debe iniciar la etapa de Testing mientras existan observaciones pendientes que impidan su aprobación.
+
+### ETAPA 4. Testing
+
+**Agente responsable: Testing**
+
+Una vez que Code Review haya aprobado la implementación, Testing puede comenzar sus actividades.
+
+Sus responsabilidades principales son:
+
+- Analizar las especificaciones y criterios de aceptación del requerimiento.
+- Identificar los escenarios que deben probarse.
+- Definir y desarrollar las pruebas necesarias.
+- Ejecutar las pruebas correspondientes.
+- Verificar que la implementación cumpla el comportamiento esperado.
+- Identificar errores y documentar los resultados de ejecución.
+- Considerar las pruebas de regresión necesarias para verificar que los cambios no afecten funcionalidades existentes.
+
+#### Gestión de errores durante Testing
+
+Si las pruebas presentan fallos:
+
+1. Testing debe documentar el resultado de la ejecución y proporcionar evidencia del fallo.
+2. Debe comunicar los resultados a Code Review para que analice el código involucrado y determine si existe un problema en la implementación.
+3. Code Review debe analizar el hallazgo y determinar si requiere una corrección en el código.
+4. Si se requiere modificar la implementación, Main Orchestrator debe comunicar las observaciones a Developer.
+5. Developer debe corregir el problema utilizando la Skill `resolucion-errores`.
+6. Code Review debe revisar y aprobar nuevamente los cambios.
+7. Testing debe ejecutar nuevamente las pruebas afectadas y las pruebas de regresión que correspondan.
+
+Si el análisis determina que el problema no está en la implementación, sino en la propia prueba o en su ejecución, los agentes responsables deben coordinar la corrección correspondiente.
+
+Este ciclo debe repetirse hasta obtener resultados satisfactorios.
+
+**Criterio para avanzar:**
+
+Las pruebas requeridas deben haberse ejecutado y sus resultados deben ser satisfactorios. No se debe iniciar la documentación final mientras existan fallos pendientes que bloqueen la aceptación del requerimiento.
+
+### ETAPA 5. Documentation
+
+**Agente responsable: Documentation Writer**
+
+Una vez que el desarrollo y Testing hayan finalizado satisfactoriamente, Documentation Writer inicia sus actividades.
+
+Sus responsabilidades principales son:
+
+- Documentar la implementación realizada.
+- Describir las funcionalidades desarrolladas.
+- Documentar los componentes y cambios técnicos relevantes.
+- Registrar las decisiones arquitectónicas importantes.
+- Actualizar la documentación técnica afectada por el requerimiento.
+- Documentar los resultados relevantes de las pruebas cuando corresponda.
+- Mantener la documentación alineada con la implementación final.
+
+La documentación debe representar lo que realmente fue implementado, evitando describir funcionalidades o comportamientos que no existen.
+
+**Criterio para finalizar:**
+
+Documentation Writer debe haber completado la documentación correspondiente y Main Orchestrator debe verificar que se hayan cumplido las actividades previstas para el requerimiento.
+
+## 4. Gestión de Ciclos de Corrección
+
+Los ciclos de corrección son parte del flujo normal de trabajo y no deben considerarse una interrupción de la orquestación.
+
+Main Orchestrator debe garantizar que los problemas encontrados sean atendidos por el agente correspondiente.
+
+### 4.1 Problemas encontrados por Code Review
+
+Flujo:
+
+Code Review → Main Orchestrator → Developer → Code Review
+
+El ciclo continúa hasta obtener la aprobación de Code Review.
+
+### 4.2 Problemas encontrados por Testing
+
+Flujo:
+
+Testing → Code Review → Main Orchestrator → Developer → Code Review → Testing
+
+El ciclo continúa hasta corregir los problemas y obtener resultados satisfactorios en las pruebas correspondientes.
+
+### 4.3 Nuevas Decisiones Arquitectónicas
+
+Si durante la implementación se identifica que una decisión arquitectónica no es viable o necesita modificarse:
+
+- Developer debe comunicar el problema a Main Orchestrator.
+- Main Orchestrator debe solicitar a Architect que evalúe la situación.
+- Architect debe analizar la necesidad de modificar la decisión.
+- Las decisiones actualizadas deben quedar documentadas.
+- Main Orchestrator debe transmitirlas a Developer para continuar la implementación.
+
+Developer no debe realizar cambios arquitectónicos relevantes unilateralmente.
+
+## 5. Reglas de Ejecución
+
+- Respetar siempre el orden de las cinco etapas principales.
+- No ejecutar Code Review antes de que Developer entregue una implementación.
+- No ejecutar Testing antes de que Code Review apruebe el código.
+- No ejecutar Documentation Writer antes de finalizar satisfactoriamente el desarrollo y Testing.
+- No permitir que observaciones pendientes sean ignoradas para avanzar de etapa.
+- No considerar aprobaciones implícitas; cada agente debe comunicar claramente el resultado de su trabajo.
+- No perder el contexto ni las observaciones durante los ciclos de corrección.
+- No solicitar a un agente que repita actividades que ya fueron completadas correctamente, salvo que los nuevos cambios hagan necesaria una nueva revisión.
+- Si una corrección modifica código previamente aprobado, Code Review debe revisar nuevamente los cambios afectados.
+- Si una corrección afecta el comportamiento probado, Testing debe ejecutar nuevamente las pruebas correspondientes.
+- Mantener los cambios y las revisiones dentro del alcance del requerimiento actual.
+
+## 6. Responsabilidad de Main Orchestrator
+
+Main Orchestrator es el responsable de coordinar el flujo completo.
+
+No debe ejecutar directamente las responsabilidades especializadas de los subagentes, sino dirigir su colaboración.
+
+Debe:
+
+1. Identificar la etapa actual del flujo.
+2. Invocar al subagente correspondiente.
+3. Proporcionar el contexto y los documentos necesarios.
+4. Esperar la finalización de sus actividades.
+5. Revisar el resultado entregado.
+6. Determinar si se cumplen las condiciones para avanzar.
+7. Gestionar las observaciones y ciclos de corrección.
+8. Transmitir la información entre los subagentes.
+9. Mantener el seguimiento del progreso.
+10. Verificar que todas las etapas hayan finalizado antes de declarar terminado el requerimiento.
+
+La orquestación debe ser supervisada: Main Orchestrator puede coordinar y delegar autónomamente dentro del flujo establecido, pero debe respetar los puntos de aprobación y las decisiones que requieran intervención del usuario según las instrucciones del proyecto.
+
+## 7. Resultado Esperado
+
+El uso de esta Skill debe garantizar que:
+
+- Los subagentes trabajen de forma organizada y coordinada.
+- Cada agente conozca el momento en que debe intervenir.
+- Las dependencias entre las actividades sean respetadas.
+- Architect defina la solución técnica antes de la implementación.
+- Developer implemente siguiendo las decisiones establecidas.
+- Code Review apruebe el código antes de Testing.
+- Testing valide la implementación y gestione los fallos encontrados.
+- Documentation Writer documente una solución ya finalizada.
+- Los ciclos de corrección se ejecuten de manera controlada.
+- Main Orchestrator mantenga el control del proceso hasta completar el requerimiento.
