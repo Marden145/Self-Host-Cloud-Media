@@ -1,0 +1,157 @@
+
+---
+name: java-developer
+description: Provides professional Java development guidelines and best practices. Use when implementing, creating, or modifying Java code to produce modern, clean, maintainable, secure, and efficient solutions while respecting the project's established standards and preserving existing behavior.
+---
+
+# Java Developer
+
+## 1. Objective
+
+Guide the Developer agent in writing professional, modern, high-quality Java code by applying industry best practices, clean code principles, and modern Java language capabilities.
+
+The goal is to consistently produce the best possible implementation for the assigned task, prioritizing modern development approaches while preserving the existing system's functionality, compatibility, and established standards.
+
+This Skill focuses exclusively on Java development practices and implementation quality. It does not replace the responsibilities of the Architecture, Requirements Analysis, or Testing agents.
+
+## 2. Fundamental Principles
+
+All Java implementations must follow these principles:
+
+- **Constitution Compliance:** Always respect the project constitution, mandatory coding standards, principles, and restrictions. The constitution takes precedence over recommendations in this Skill.
+- **Modern Development:** Prefer modern Java language features, APIs, and development practices whenever they provide a meaningful improvement.
+- **Clean Code:** Produce readable, simple, maintainable, and well-structured code.
+- **Efficiency:** Choose appropriate algorithms, data structures, and implementation approaches to achieve efficient solutions.
+- **Compatibility:** Preserve existing functionality, contracts, integrations, and expected system behavior.
+- **Consistency:** Follow established project conventions without blindly reproducing outdated or inefficient coding practices.
+- **Minimal Scope:** Limit modifications and improvements to the code directly involved in the assigned task.
+
+## 3. Java Development Best Practices
+
+### 3.1 Modern Java
+
+Always evaluate whether modern Java capabilities can improve the assigned implementation.
+
+Prefer appropriate features such as:
+
+- Records for immutable data carriers.
+- Modern switch expressions and pattern matching.
+- Streams and functional programming when they improve readability.
+- Optional for appropriate optional-value scenarios.
+- Text blocks for multiline strings.
+- Modern collection APIs and immutable collections.
+- Try-with-resources for resource management.
+- Modern exception handling mechanisms.
+- Appropriate concurrency and asynchronous programming features.
+
+Use modern language features and APIs supported by the project's configured Java version and runtime.
+
+Do not use outdated implementation patterns when a more modern, clear, and maintainable alternative is available and compatible.
+
+### 3.2 Clean Code and Maintainability
+
+- Apply SOLID principles where appropriate.
+- Use meaningful names for classes, methods, variables, and interfaces.
+- Keep methods focused on a single responsibility.
+- Avoid duplicated logic and unnecessary complexity.
+- Maintain clear separation of responsibilities.
+- Prefer composition over unnecessary inheritance.
+- Avoid unnecessary mutable state.
+- Use appropriate abstractions without overengineering.
+- Keep code readable and easy to maintain.
+- Follow established formatting and naming conventions.
+
+### 3.3 Object-Oriented Programming
+
+Apply object-oriented principles appropriately:
+
+- Encapsulation: protect internal state and expose only necessary operations.
+- Abstraction: expose clear interfaces and hide implementation details.
+- Inheritance: use only when a genuine relationship and substitutability exist.
+- Polymorphism: use it to support flexible and maintainable designs.
+
+Avoid unnecessary inheritance hierarchies, excessive coupling, and classes with unrelated responsibilities.
+
+### 3.4 Error and Exception Handling
+
+- Handle exceptions explicitly and appropriately.
+- Use specific exception types instead of generic exceptions whenever possible.
+- Avoid swallowing exceptions or hiding failures.
+- Preserve useful error context.
+- Do not expose sensitive information through exceptions.
+- Avoid using exceptions as a substitute for normal control flow.
+
+### 3.5 Performance and Efficiency
+
+- Choose appropriate algorithms and data structures.
+- Avoid unnecessary object creation and redundant operations.
+- Prevent inefficient collection and stream operations.
+- Consider memory usage and computational complexity.
+- Avoid premature optimization and unnecessary complexity.
+- Prioritize clear, efficient solutions that satisfy the assigned task.
+
+### 3.6 Security
+
+- Follow secure coding principles.
+- Validate and handle external inputs appropriately.
+- Avoid exposing sensitive information.
+- Use safe mechanisms for data handling and resource access.
+- Avoid insecure coding patterns and unsafe operations.
+- Apply the dedicated Secure Coding Skill when specialized security guidance is required.
+
+## 4. Modernization Guidelines
+
+The Developer must not limit implementations to the coding practices currently found in the project.
+
+Whenever implementing or modifying Java code:
+
+1. Prefer modern Java practices over outdated alternatives when appropriate.
+2. Evaluate whether a newer language feature or API can improve the implementation.
+3. Choose solutions that improve readability, maintainability, reliability, or efficiency.
+4. Ensure the selected approach is compatible with the project's Java version, dependencies, and runtime.
+5. Preserve existing functionality, business behavior, integrations, and contracts.
+
+Modernization must be focused exclusively on the implementation being developed.
+
+Do not:
+
+- Modernize unrelated components.
+- Refactor the entire project.
+- Upgrade Java versions or dependencies without authorization.
+- Introduce unnecessary frameworks or libraries.
+- Change existing behavior simply to adopt a newer programming approach.
+- Sacrifice compatibility or architectural consistency for modernization.
+
+If a broader modernization opportunity is identified, communicate it to the Main Orchestrator instead of implementing changes outside the assigned scope.
+
+
+## 5. Modernization Strategy
+
+The Developer must always prioritize modern Java development practices when implementing or modifying code.
+
+Modernization should be the preferred approach whenever it provides improvements in code quality, readability, maintainability, reliability, or performance.
+
+Follow these principles:
+
+- **Modern by Default:** Always evaluate and prefer modern Java language features, APIs, and development practices when they are technically appropriate and compatible with the existing project.
+- **Compatibility First:** Modern implementations must preserve existing functionality, business rules, API contracts, integrations, and expected system behavior.
+- **Requirement Scope Only:** Modernization must be limited exclusively to the code and components directly involved in the assigned requirement.
+- **No Unrelated Modernization:** Do not modernize, refactor, or restructure unrelated parts of the existing project, even when outdated practices are identified.
+- **No Breaking Changes:** Never introduce incompatible changes or sacrifice existing functionality simply to adopt newer Java features.
+- **Technical Judgment:** If a modern approach introduces unnecessary complexity, compatibility risks, or no meaningful benefit, choose the most appropriate alternative.
+
+The objective is not simply to follow the project's existing implementation patterns, but to improve the specific solution being developed through modern Java practices while maintaining system stability and consistency.
+
+
+## 6. Expected Outcome
+
+Every Java implementation must:
+
+- Fulfill the assigned implementation tasks.
+- Respect the project constitution and established standards.
+- Apply modern Java development practices whenever appropriate.
+- Follow clean code and object-oriented programming principles.
+- Be readable, maintainable, secure, and efficient.
+- Preserve existing functionality and compatibility.
+- Avoid unnecessary refactoring and unrelated modifications.
+- Remain consistent with the architecture report and technical specifications provided to the Developer.
