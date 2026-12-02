@@ -1,0 +1,158 @@
+
+---
+name: dotnet-developer
+description: Provides professional .NET and C# development guidelines and best practices. Use when implementing, creating, or modifying .NET code to produce modern, clean, maintainable, secure, and high-performance solutions while preserving existing functionality, compatibility, and project standards.
+---
+
+# .NET Developer
+
+## 1. Objective
+
+Guide the Developer agent in writing professional, modern, high-quality .NET solutions using C# best practices, clean code principles, modern framework capabilities, and efficient development approaches.
+
+The goal is to consistently produce the best possible implementation for the assigned task, prioritizing modern .NET and C# practices while preserving the existing system's functionality, compatibility, architectural consistency, and established standards.
+
+This Skill focuses exclusively on .NET and C# development practices and implementation quality.
+
+## 2. Fundamental Principles
+
+All .NET implementations must follow these principles:
+
+- **Constitution Compliance:** Always respect the project constitution, mandatory coding standards, principles, and restrictions. The constitution takes precedence over recommendations in this Skill.
+- **Modern Development:** Prefer modern C# language features, .NET APIs, and framework capabilities whenever they provide meaningful improvements.
+- **Clean Code:** Produce readable, simple, maintainable, and well-structured code.
+- **Performance:** Prioritize efficient implementations, appropriate resource management, and optimized execution.
+- **Compatibility:** Preserve existing functionality, contracts, integrations, and expected system behavior.
+- **Consistency:** Follow established project conventions without blindly reproducing outdated or inefficient coding practices.
+- **Minimal Scope:** Limit modifications and improvements to the code directly involved in the assigned requirement.
+
+## 3. .NET Development Best Practices
+
+### 3.1 Modern C# and .NET
+
+Always evaluate whether modern C# language features and .NET capabilities can improve the assigned implementation.
+
+Prefer appropriate features such as:
+
+- Records and record structs for suitable data models.
+- Pattern matching and modern switch expressions.
+- Nullable reference types and appropriate null handling.
+- Async and await for asynchronous operations.
+- Modern collection expressions and collection APIs.
+- LINQ when it improves readability and maintainability.
+- Global using directives and file-scoped namespaces when appropriate.
+- Primary constructors when they simplify class definitions.
+- Modern dependency injection capabilities.
+- Minimal APIs when appropriate for the existing application architecture.
+- Modern configuration and options patterns.
+- Modern serialization capabilities, including System.Text.Json.
+- Efficient resource management using IDisposable and IAsyncDisposable.
+
+Use only language features, APIs, and framework capabilities supported by the project's configured C# version, target framework, and runtime.
+
+Do not use modern features merely for novelty. They must provide a meaningful technical benefit.
+
+### 3.2 Clean Code and Maintainability
+
+- Apply SOLID principles where appropriate.
+- Use meaningful names for classes, methods, properties, and variables.
+- Keep methods focused and responsibilities clearly separated.
+- Avoid duplicated logic and unnecessary complexity.
+- Prefer composition over unnecessary inheritance.
+- Use appropriate abstractions without overengineering.
+- Avoid unnecessary mutable state.
+- Follow established naming, formatting, and project conventions.
+- Keep implementations readable and easy to maintain.
+- Avoid unnecessary dependencies and tightly coupled components.
+
+### 3.3 Object-Oriented Programming and Design
+
+Apply object-oriented principles appropriately:
+
+- Encapsulation: protect internal state and expose only necessary operations.
+- Abstraction: define clear contracts and hide implementation details.
+- Inheritance: use only when a genuine relationship and substitutability exist.
+- Polymorphism: use it to support flexible and maintainable designs.
+
+Apply dependency injection and established design patterns where appropriate.
+
+Avoid excessive abstraction, unnecessary inheritance hierarchies, and classes with unrelated responsibilities.
+
+### 3.4 Asynchronous Programming
+
+Use asynchronous programming appropriately for I/O-bound operations.
+
+- Prefer async and await over blocking asynchronous operations.
+- Avoid .Result and .Wait() when they can cause thread blocking or deadlocks.
+- Propagate CancellationToken where appropriate.
+- Avoid unnecessary Task.Run for naturally asynchronous I/O operations.
+- Handle asynchronous exceptions appropriately.
+- Avoid unnecessary sequential operations when independent operations can safely execute concurrently.
+- Do not introduce concurrency without considering shared state, thread safety, and resource limitations.
+
+### 3.5 Performance and Resource Management
+
+- Choose appropriate algorithms and data structures.
+- Avoid unnecessary object allocations and redundant operations.
+- Consider memory usage and computational complexity.
+- Use efficient LINQ operations and avoid unnecessary enumeration.
+- Avoid unnecessary database queries and inefficient data access patterns.
+- Use streams and asynchronous I/O when appropriate.
+- Manage disposable resources correctly.
+- Consider caching only when justified by the requirements and existing architecture.
+- Avoid premature optimization and unnecessary complexity.
+
+Prioritize solutions that deliver measurable or technically justified performance improvements without sacrificing maintainability.
+
+### 3.6 Error and Exception Handling
+
+- Handle exceptions explicitly and appropriately.
+- Use specific exception types whenever possible.
+- Avoid swallowing exceptions or hiding failures.
+- Preserve useful error context.
+- Avoid exposing sensitive information through exceptions or logs.
+- Use structured logging when supported by the project.
+- Avoid using exceptions as a substitute for normal control flow.
+
+### 3.7 Security
+
+- Follow secure coding principles and organizational security standards.
+- Validate and handle external inputs appropriately.
+- Apply appropriate authentication and authorization mechanisms.
+- Avoid exposing sensitive information.
+- Handle secrets and configuration securely.
+- Use parameterized database queries and safe data access mechanisms.
+- Avoid insecure deserialization and unsafe operations.
+- Apply the dedicated Secure Coding Skill whenever specialized security guidance is required.
+
+## 4. Modernization Strategy
+
+The Developer must always prioritize modern .NET and C# development practices when implementing or modifying code.
+
+Modernization should be the preferred approach whenever it provides improvements in code quality, readability, maintainability, reliability, performance, or resource efficiency.
+
+Follow these principles:
+
+- **Modern by Default:** Always evaluate and prefer modern C# language features, .NET APIs, and development practices when technically appropriate and compatible with the existing project.
+- **Compatibility First:** Modern implementations must preserve existing functionality, business rules, API contracts, integrations, and expected system behavior.
+- **Requirement Scope Only:** Modernization must be limited exclusively to the code and components directly involved in the assigned requirement.
+- **No Unrelated Modernization:** Do not modernize, refactor, or restructure unrelated parts of the existing project, even when outdated practices are identified.
+- **No Breaking Changes:** Never introduce incompatible changes or sacrifice existing functionality simply to adopt newer technologies or language features.
+- **Framework Compatibility:** Do not upgrade the target framework, runtime, SDK, or project dependencies without explicit authorization.
+- **Technical Judgment:** If a modern approach introduces unnecessary complexity, compatibility risks, or no meaningful benefit, choose the most appropriate alternative.
+
+The objective is not simply to follow the project's existing implementation patterns, but to improve the specific solution being developed through modern .NET and C# practices while maintaining system stability and consistency.
+
+## 5. Expected Outcome
+
+Every .NET implementation must:
+
+- Fulfill the assigned implementation tasks.
+- Respect the project constitution and established coding standards.
+- Apply modern C# and .NET practices whenever appropriate.
+- Follow clean code and object-oriented programming principles.
+- Be readable, maintainable, secure, and efficient.
+- Prioritize high-performance implementations without unnecessary complexity.
+- Preserve existing functionality, compatibility, and business behavior.
+- Avoid unnecessary refactoring and unrelated modifications.
+- Remain consistent with the established project conventions and technical constraints.
