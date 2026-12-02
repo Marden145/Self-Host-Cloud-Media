@@ -1,0 +1,232 @@
+
+---
+name: patrones-arquitectura
+description: Provides guidance for identifying, selecting, and applying appropriate software architecture and design patterns for new requirement implementations. Use when defining architectural decisions or developing solutions that must follow suitable patterns while respecting existing system behavior, project architecture, and technical standards.
+---
+
+# Patrones de Arquitectura
+
+## 1. Objetivo
+
+Guiar la selección y aplicación de patrones de diseño y arquitectura adecuados para implementar nuevos requerimientos, buscando soluciones de calidad, mantenibles, escalables y alineadas con las necesidades del sistema.
+
+Esta Skill debe ayudar a identificar qué patrones son los más apropiados según:
+
+- Las necesidades funcionales y técnicas del requerimiento.
+- Las características y tecnologías del proyecto.
+- La arquitectura y los patrones existentes.
+- Los estándares definidos en la constitución del proyecto.
+- Los objetivos de mantenibilidad, escalabilidad, rendimiento y evolución del sistema.
+
+Su objetivo es que Architect pueda definir los patrones adecuados y que Developer pueda aplicarlos correctamente durante la implementación.
+
+## 2. Principios Fundamentales
+
+### 2.1 Selección Basada en Necesidades
+
+- Seleccionar patrones según las necesidades reales del requerimiento.
+- Priorizar soluciones simples y efectivas.
+- No utilizar patrones únicamente porque son populares o modernos.
+- Evitar introducir abstracciones, capas o complejidad que no aporten valor.
+- Considerar los beneficios, limitaciones y consecuencias de cada patrón.
+- Priorizar patrones que faciliten la mantenibilidad, extensibilidad y comprensión del código.
+
+### 2.2 Respeto por la Arquitectura Existente
+
+Cuando el proyecto ya existe:
+
+- Respetar la arquitectura y los patrones establecidos en el sistema.
+- Identificar cómo se resuelven actualmente problemas similares para mantener la consistencia.
+- No proponer reemplazar toda la arquitectura del proyecto para implementar un nuevo requerimiento.
+- No introducir cambios arquitectónicos generales que no sean necesarios para la solución.
+- Evitar que una nueva implementación rompa contratos, integraciones o comportamientos existentes.
+- Aprovechar las abstracciones y componentes existentes cuando sean adecuados.
+
+La nueva implementación debe integrarse naturalmente con el sistema actual.
+
+### 2.3 Modernización Controlada
+
+- Buscar oportunidades para utilizar patrones y enfoques modernos.
+- Modernizar los componentes directamente involucrados en el requerimiento cuando aporte beneficios técnicos.
+- Preferir soluciones que mejoren la mantenibilidad, legibilidad, escalabilidad y rendimiento.
+- Mantener compatibilidad con las tecnologías, versiones y restricciones existentes.
+- No modernizar componentes ajenos al requerimiento.
+- No introducir cambios que comprometan el comportamiento actual del sistema.
+
+La modernización debe mejorar la solución sin generar riesgos innecesarios para el sistema existente.
+
+### 2.4 Simplicidad y Responsabilidad Única
+
+- Aplicar el principio de responsabilidad única cuando corresponda.
+- Evitar clases, componentes o servicios con responsabilidades no relacionadas.
+- Favorecer una separación clara de responsabilidades.
+- Evitar acoplamiento innecesario.
+- Utilizar abstracciones cuando resuelvan una necesidad real.
+- Evitar sobreingeniería y patrones innecesariamente complejos.
+
+## 3. Identificación y Selección de Patrones
+
+Al seleccionar un patrón de diseño o arquitectura, considerar los siguientes criterios:
+
+### 3.1 Necesidades del Requerimiento
+
+Analizar las características técnicas de la funcionalidad que se va a implementar para identificar:
+
+- Responsabilidades involucradas.
+- Componentes y servicios necesarios.
+- Relaciones entre los componentes.
+- Necesidades de comunicación e integración.
+- Reglas de negocio y flujos de procesamiento.
+- Requisitos de escalabilidad y rendimiento.
+- Necesidades de extensibilidad y mantenimiento.
+
+La selección debe responder a problemas concretos del requerimiento.
+
+### 3.2 Características del Proyecto
+
+Cuando exista un proyecto actual, considerar:
+
+- Arquitectura y estructura existentes.
+- Patrones de diseño utilizados.
+- Tecnologías y frameworks.
+- Convenciones de implementación.
+- Mecanismos de comunicación entre capas o componentes.
+- Abstracciones y componentes reutilizables.
+
+Las decisiones deben ser compatibles con el contexto técnico del proyecto.
+
+### 3.3 Evaluación de Alternativas
+
+Cuando existan varias alternativas, evaluar cuál ofrece el mejor equilibrio entre:
+
+- Simplicidad.
+- Mantenibilidad.
+- Extensibilidad.
+- Rendimiento.
+- Escalabilidad.
+- Acoplamiento.
+- Complejidad de implementación.
+- Compatibilidad con el sistema existente.
+
+No es obligatorio utilizar un patrón específico si una solución más sencilla resuelve adecuadamente el problema.
+
+## 4. Patrones de Diseño y Arquitectura
+
+Considerar los patrones de diseño y arquitectura que sean relevantes para el requerimiento.
+
+La siguiente lista es una referencia de alternativas, no una obligación de utilizarlas todas.
+
+### 4.1 Patrones de Diseño
+
+Evaluar, según la necesidad:
+
+- **Factory / Abstract Factory:** creación de objetos cuando existen distintas implementaciones o reglas de construcción.
+- **Strategy:** encapsular algoritmos o comportamientos intercambiables.
+- **Repository:** abstraer el acceso y las operaciones de persistencia cuando corresponda a la arquitectura.
+- **Adapter:** integrar componentes o interfaces incompatibles.
+- **Decorator:** extender comportamientos sin modificar directamente el componente original.
+- **Observer:** gestionar notificaciones y eventos entre componentes.
+- **Builder:** construir objetos complejos de manera controlada.
+- **Command:** encapsular operaciones como objetos independientes.
+- **Mediator:** centralizar la comunicación entre componentes cuando sea necesario.
+- **Template Method:** definir estructuras de algoritmos con pasos especializados.
+
+### 4.2 Patrones y Estilos de Arquitectura
+
+Evaluar, según las necesidades del requerimiento y del proyecto:
+
+- **Layered Architecture:** separar responsabilidades en capas.
+- **Clean Architecture:** organizar la solución alrededor de las reglas de negocio y la independencia de infraestructura.
+- **Hexagonal Architecture (Ports and Adapters):** aislar el núcleo de la aplicación de los mecanismos externos.
+- **Modular Monolith:** organizar una aplicación en módulos con responsabilidades y límites definidos.
+- **Microservices:** separar capacidades de negocio en servicios independientes cuando exista una justificación real.
+- **CQRS:** separar operaciones de lectura y escritura cuando las necesidades lo justifiquen.
+- **Event-Driven Architecture:** utilizar eventos para comunicar componentes o procesos desacoplados.
+- **Vertical Slice Architecture:** organizar funcionalidades por casos de uso o capacidades completas.
+
+No introducir patrones arquitectónicos complejos, como microservicios o CQRS, sin una necesidad técnica que justifique su adopción.
+
+## 5. Escenarios de Aplicación
+
+### 5.1 Proyecto Existente
+
+Cuando se desarrolla un requerimiento sobre un proyecto existente:
+
+1. Identificar los patrones y convenciones relevantes en las partes del proyecto relacionadas con el requerimiento.
+2. Comprender cómo se integrará la nueva funcionalidad con la arquitectura actual.
+3. Evaluar si los patrones existentes son adecuados para resolver la necesidad.
+4. Identificar oportunidades de mejora o modernización dentro del alcance del requerimiento.
+5. Seleccionar los patrones que permitan implementar la solución sin comprometer el funcionamiento actual.
+6. Evitar cambios generales de arquitectura o refactorizaciones ajenas al requerimiento.
+
+**Regla principal:** Mantener la arquitectura existente como referencia y modernizar únicamente lo necesario para implementar correctamente el nuevo requerimiento.
+
+Si un patrón existente no resulta adecuado para la nueva funcionalidad, se puede proponer una alternativa, siempre que exista una justificación técnica y que su integración no comprometa la estabilidad del sistema.
+
+### 5.2 Proyecto Nuevo desde Cero
+
+Cuando no existe una solución o arquitectura previa:
+
+1. Analizar las necesidades funcionales y técnicas del requerimiento.
+2. Identificar las responsabilidades y componentes principales.
+3. Evaluar los patrones de diseño y estilos arquitectónicos disponibles.
+4. Seleccionar una arquitectura apropiada para las características de la solución.
+5. Definir los patrones de diseño necesarios para resolver las responsabilidades específicas.
+6. Considerar mantenibilidad, escalabilidad, rendimiento y evolución futura.
+7. Evitar complejidad prematura y decisiones que no estén justificadas por las necesidades actuales.
+
+En este escenario no es necesario preservar patrones existentes, por lo que se deben seleccionar las alternativas más adecuadas para construir una solución sólida desde el inicio.
+
+## 6. Responsabilidades según el Agente
+
+Esta Skill puede ser utilizada por Architect y Developer, respetando las responsabilidades de cada uno.
+
+### Architect
+
+Debe utilizar esta Skill para:
+
+- Identificar los patrones de diseño y arquitectura más adecuados para el requerimiento.
+- Evaluar las alternativas según las características del proyecto.
+- Determinar si corresponde reutilizar los patrones existentes o introducir alguno nuevo.
+- Identificar oportunidades de modernización dentro del alcance del requerimiento.
+- Definir los patrones que deberá seguir Developer durante la implementación.
+- Justificar las decisiones arquitectónicas y sus implicaciones técnicas.
+
+Las decisiones deben quedar documentadas en el artefacto de arquitectura correspondiente al flujo SDD del proyecto, para que Developer pueda utilizarlas como referencia durante el desarrollo.
+
+### Developer
+
+Debe utilizar esta Skill para:
+
+- Comprender y aplicar los patrones definidos por Architect.
+- Implementar las responsabilidades y estructuras siguiendo las decisiones arquitectónicas establecidas.
+- Aplicar patrones de diseño adecuados cuando sean necesarios para resolver responsabilidades específicas.
+- Mantener la consistencia con la arquitectura y las convenciones existentes.
+- Identificar oportunidades de modernización dentro del alcance de la implementación.
+- Evitar introducir patrones innecesarios o soluciones que contradigan las decisiones arquitectónicas.
+
+Si durante la implementación identifica que un patrón definido no resulta adecuado por una limitación técnica o una condición no contemplada, debe comunicarlo a Architect para evaluar la decisión antes de introducir cambios arquitectónicos relevantes.
+
+## 7. Restricciones
+
+- No proponer reemplazar toda la arquitectura de un proyecto existente para implementar un requerimiento.
+- No realizar modernizaciones o refactorizaciones generales fuera del alcance del requerimiento.
+- No introducir patrones únicamente por tendencia o preferencia personal.
+- No utilizar abstracciones o capas innecesarias, solo implementarlo cuando sea necesario.
+- No comprometer el funcionamiento actual del sistema.
+- No ignorar las decisiones arquitectónicas establecidas por Architect.
+- No definir ni modificar requerimientos funcionales.
+- No realizar revisiones generales de calidad o seguridad del proyecto; esas responsabilidades corresponden a sus Skills especializadas.
+- No realizar auditorías generales de arquitectura cuando el objetivo es implementar un requerimiento específico.
+
+## 8. Resultado Esperado
+
+El uso de esta Skill debe garantizar que:
+
+- Architect seleccione y documente patrones adecuados para el nuevo requerimiento.
+- Developer implemente la solución respetando las decisiones arquitectónicas establecidas.
+- Los patrones seleccionados respondan a necesidades técnicas reales.
+- Las nuevas implementaciones mantengan consistencia con el proyecto existente.
+- Se aprovechen oportunidades de modernización sin comprometer la estabilidad del sistema.
+- Los proyectos nuevos comiencen con una arquitectura apropiada y bien fundamentada.
+- La solución final sea mantenible, extensible, eficiente y de calidad, evitando complejidad innecesaria.
