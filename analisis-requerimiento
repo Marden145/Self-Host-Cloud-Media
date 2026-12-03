@@ -1,0 +1,201 @@
+
+---
+name: analisis-requerimiento
+description: Analiza integralmente la documentación de requerimientos generada con SpecKit para comprender objetivos, alcance, reglas de negocio, restricciones, escenarios, especificaciones, plan técnico y tareas. Permite al Main Orchestrator dirigir el proceso con conocimiento completo del requerimiento y al Architect comprenderlo antes de su análisis arquitectónico.
+---
+
+# Análisis de Requerimientos
+
+## 1. Objetivo
+
+Establecer un procedimiento para analizar y comprender integralmente la documentación de un requerimiento antes de iniciar cualquier trabajo técnico.
+
+La Skill debe permitir identificar el propósito del requerimiento, comprender qué necesita conseguirse, cuáles son sus reglas de negocio, qué condiciones deben respetarse y qué trabajo se encuentra definido en su documentación.
+
+El conocimiento obtenido debe servir como contexto para la toma de decisiones y la coordinación del desarrollo del requerimiento.
+
+## 2. Documentación de referencia
+
+Los requerimientos siguen el flujo de SpecKit y su documentación se encuentra organizada dentro de la estructura correspondiente al identificador del requerimiento.
+
+Documentos que deben analizarse:
+
+- `discovery.md`: contexto, problema, necesidad y objetivos del requerimiento.
+- `specification.md`: especificaciones funcionales, reglas de negocio, escenarios y criterios de aceptación.
+- `plan.md`: planificación técnica, decisiones y enfoque de implementación.
+- `tasks.md`: tareas necesarias para completar el requerimiento.
+
+También deben consultarse los documentos adicionales que formen parte del requerimiento cuando aporten información relevante.
+
+No se debe asumir que un documento contiene toda la información necesaria. Es obligatorio contrastar la información entre los distintos documentos.
+
+## 3. Análisis integral del requerimiento
+
+El análisis debe cubrir los siguientes aspectos:
+
+### 3.1. Comprensión general
+
+Identificar:
+
+- Identificador y nombre del requerimiento.
+- Problema o necesidad que busca resolver.
+- Objetivo principal.
+- Resultados esperados.
+- Alcance general.
+- Funcionalidades que se incorporan o modifican.
+- Elementos que explícitamente quedan fuera del alcance.
+
+Debe poder explicarse claramente qué se necesita desarrollar y por qué.
+
+### 3.2. Reglas de negocio
+
+Identificar y comprender todas las reglas de negocio establecidas en la documentación.
+
+Determinar:
+
+- Condiciones que deben cumplirse.
+- Validaciones requeridas.
+- Restricciones funcionales.
+- Comportamientos esperados.
+- Excepciones y condiciones especiales.
+- Dependencias entre reglas.
+
+Las reglas de negocio deben interpretarse respetando su intención original, sin inventar condiciones adicionales.
+
+### 3.3. Especificaciones y escenarios
+
+Analizar los escenarios definidos en `specification.md`.
+
+Identificar:
+
+- Comportamientos esperados del sistema.
+- Flujos principales.
+- Flujos alternativos.
+- Escenarios de error.
+- Criterios de aceptación.
+- Entradas, salidas y resultados esperados.
+- Condiciones límite relevantes.
+
+Relacionar los escenarios con las reglas de negocio y los objetivos del requerimiento.
+
+### 3.4. Restricciones y dependencias
+
+Identificar las condiciones que pueden afectar el desarrollo:
+
+- Restricciones técnicas.
+- Tecnologías y componentes involucrados.
+- Dependencias con funcionalidades existentes.
+- Integraciones con sistemas externos.
+- Requisitos de seguridad.
+- Compatibilidad y comportamiento existente que debe preservarse.
+- Limitaciones identificadas en la documentación.
+
+Distinguir entre restricciones explícitas y posibles consideraciones que requieren confirmación.
+
+### 3.5. Plan técnico
+
+Analizar `plan.md` para comprender el enfoque técnico propuesto.
+
+Identificar:
+
+- Componentes involucrados.
+- Capas o módulos afectados.
+- Tecnologías y herramientas.
+- Decisiones técnicas documentadas.
+- Integraciones necesarias.
+- Estrategia general de implementación.
+- Consideraciones técnicas y dependencias.
+
+El objetivo es comprender el plan documentado, no sustituir el análisis arquitectónico ni redefinir decisiones técnicas.
+
+### 3.6. Análisis de tareas
+
+Analizar todas las tareas definidas en `tasks.md`.
+
+Identificar:
+
+- Totalidad de tareas pendientes.
+- Objetivo de cada tarea.
+- Componentes o funcionalidades involucradas.
+- Dependencias entre tareas.
+- Orden o secuencia de ejecución.
+- Condiciones necesarias para completarlas.
+
+Comprender cómo se relacionan las tareas con las especificaciones, los escenarios y el objetivo general.
+
+No se deben omitir tareas ni modificar su alcance durante el análisis.
+
+## 4. Detección de ambigüedades e inconsistencias
+
+Durante el análisis se deben identificar posibles problemas en la documentación:
+
+- Reglas de negocio ambiguas o incompletas.
+- Objetivos que no se reflejan en las especificaciones.
+- Escenarios sin criterios de aceptación claros.
+- Tareas que no corresponden con las especificaciones.
+- Dependencias no contempladas.
+- Contradicciones entre documentos.
+- Decisiones técnicas insuficientemente justificadas.
+- Información necesaria que no se encuentra documentada.
+
+Cada hallazgo debe incluir:
+
+- Documento y sección involucrada.
+- Descripción del problema.
+- Impacto potencial.
+- Información que se necesita aclarar.
+
+No se deben resolver ambigüedades mediante suposiciones presentadas como hechos.
+
+Cuando una ambigüedad afecte la comprensión del requerimiento o impida tomar decisiones correctas, debe solicitarse aclaración antes de continuar con las actividades que dependan de ella.
+
+## 5. Consolidación del conocimiento
+
+Una vez analizada la documentación, se debe consolidar una comprensión integral del requerimiento.
+
+El conocimiento debe incluir:
+
+1. Resumen del requerimiento y su propósito.
+2. Objetivos y alcance.
+3. Reglas de negocio principales.
+4. Especificaciones y escenarios relevantes.
+5. Restricciones y dependencias.
+6. Plan técnico documentado.
+7. Inventario completo de tareas y sus dependencias.
+8. Ambigüedades, inconsistencias y puntos pendientes.
+9. Consideraciones importantes para el desarrollo.
+
+La información debe mantenerse vinculada a sus documentos de origen para evitar interpretaciones incorrectas y facilitar su verificación.
+
+## 6. Límites y responsabilidades
+
+Esta Skill se limita exclusivamente al análisis y comprensión de la documentación del requerimiento.
+
+No debe:
+
+- Implementar código.
+- Diseñar o redefinir la arquitectura del sistema.
+- Sustituir las responsabilidades del Architect.
+- Modificar las especificaciones o reglas de negocio por iniciativa propia.
+- Crear, eliminar o modificar tareas de SpecKit.
+- Ejecutar pruebas.
+- Realizar revisiones de código.
+- Definir cómo debe trabajar cada subagente.
+- Inventar información que no esté respaldada por la documentación.
+
+Si se detectan problemas, deben documentarse y comunicarse para que sean atendidos mediante el proceso correspondiente.
+
+## 7. Criterio de finalización
+
+El análisis se considera completo cuando:
+
+- Todos los documentos relevantes del requerimiento han sido revisados.
+- El objetivo y alcance se comprenden claramente.
+- Las reglas de negocio y especificaciones están identificadas.
+- Las restricciones y dependencias están documentadas.
+- El plan técnico ha sido comprendido.
+- Todas las tareas han sido identificadas y relacionadas con el requerimiento.
+- Las ambigüedades e inconsistencias han sido identificadas.
+- El conocimiento consolidado está disponible para dirigir las actividades posteriores.
+
+Si existen dudas que impidan comprender correctamente el requerimiento, deben resolverse antes de iniciar las actividades que dependan de ellas.
