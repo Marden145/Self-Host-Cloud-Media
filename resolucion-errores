@@ -1,0 +1,258 @@
+
+---
+name: resolucion-errores
+description: Guía al Developer en el análisis de la causa raíz y la corrección de errores concretos identificados durante el Code Review o las pruebas. Establece cómo comprender el problema, identificar su origen y aplicar una corrección mínima que respete la constitución, los requisitos, las decisiones arquitectónicas y los estándares de desarrollo del proyecto. No ejecuta pruebas, no realiza compilaciones ni coordina procesos de revisión.
+---
+
+# Resolución de errores
+
+## 1. Objetivo
+
+Esta Skill tiene como único objetivo guiar al Developer en la resolución de errores identificados durante el proceso de desarrollo, ya sea mediante hallazgos del Code Review o problemas reportados durante las pruebas.
+
+Su responsabilidad consiste en:
+
+1. Comprender el error reportado y el comportamiento que debe corregirse.
+2. Analizar el código directamente relacionado con el problema para identificar su causa raíz.
+3. Determinar qué cambio es necesario para corregir el origen del error.
+4. Implementar una corrección mínima, controlada y coherente con los estándares del proyecto.
+
+La prioridad es **corregir la causa raíz, no ocultar los síntomas del problema**.
+
+Esta Skill no tiene como objetivo realizar diagnósticos generales, auditorías de código ni validaciones independientes. Se utiliza exclusivamente para ayudar al Developer a resolver errores concretos dentro del alcance del requerimiento.
+
+## 2. Principios fundamentales
+
+### 2.1. Corregir la causa raíz
+
+No se deben limitar las correcciones a eliminar el síntoma observado.
+
+Es necesario comprender por qué ocurre el problema e identificar el origen que debe corregirse.
+
+Por ejemplo, si una excepción se produce porque un método recibe un valor inesperado, no se debe limitar la solución a capturar la excepción. Se debe determinar por qué se recibe ese valor y corregir el comportamiento correspondiente.
+
+### 2.2. Investigar únicamente lo necesario
+
+La investigación debe limitarse al código, componentes y dependencias directamente relacionados con el error.
+
+Se permite analizar el contexto necesario para comprender el comportamiento y determinar la causa raíz.
+
+No se debe aprovechar la corrección para realizar auditorías, análisis generales, refactorizaciones o investigaciones de problemas ajenos al error reportado.
+
+### 2.3. Evidencia antes de corregir
+
+La corrección debe estar fundamentada en una causa identificada mediante evidencia del código, del hallazgo recibido o de la información disponible.
+
+Se deben diferenciar:
+
+- **Síntoma:** comportamiento o error observado.
+- **Hipótesis:** posible explicación del problema.
+- **Causa raíz:** origen del problema respaldado por evidencia suficiente.
+
+No se deben implementar soluciones especulativas cuando la causa no esté suficientemente identificada.
+
+Si falta información importante, se debe comunicar al Main Orchestrator para obtener las aclaraciones necesarias.
+
+### 2.4. Corrección mínima
+
+Se debe modificar únicamente lo necesario para resolver la causa raíz.
+
+No se deben introducir:
+
+- Refactorizaciones ajenas al error.
+- Modernizaciones innecesarias.
+- Cambios de arquitectura no aprobados.
+- Nuevas dependencias sin justificación y autorización.
+- Modificaciones de funcionalidades que no estén relacionadas con el problema.
+
+### 2.5. Respeto por los estándares del proyecto
+
+Toda corrección debe cumplir con:
+
+- La constitución del proyecto.
+- Los requisitos y especificaciones del requerimiento.
+- Las decisiones técnicas documentadas por el Architect.
+- Las convenciones y estándares de desarrollo existentes.
+- Las restricciones del lenguaje, framework y versiones utilizadas.
+
+La corrección no debe introducir nuevos problemas ni alterar comportamientos que no formen parte del error reportado.
+
+## 3. Referencias obligatorias
+
+Antes de implementar una corrección, se deben consultar las referencias aplicables al problema.
+
+### 3.1. Constitución del proyecto
+
+Consultar:
+
+`.specify/memory/constitution.md`
+
+La corrección debe respetar los principios, estándares y restricciones definidos en la constitución.
+
+### 3.2. Documentación del requerimiento
+
+Consultar los documentos de SpecKit que sean relevantes para comprender el comportamiento esperado:
+
+- `spec.md`: requisitos funcionales, reglas de negocio y comportamiento esperado.
+- `plan.md`: enfoque técnico y decisiones de implementación.
+- `tasks.md`: tareas relacionadas con el código que presenta el error.
+- `research.md`: investigaciones técnicas relevantes, cuando exista.
+- `data-model.md`: modelo de datos, cuando corresponda.
+- `contracts/`: contratos e interfaces aplicables, cuando existan.
+
+No se debe asumir que todos los documentos están presentes. Se deben consultar únicamente los necesarios para resolver el error.
+
+No se deben modificar requisitos, contratos ni decisiones técnicas por iniciativa propia. Si la solución requiere un cambio de ese tipo, se debe comunicar al Main Orchestrator.
+
+### 3.3. Decisiones del Architect
+
+La corrección debe respetar la arquitectura, los patrones y las decisiones técnicas definidas por el Architect.
+
+Si el error parece originarse en una decisión arquitectónica o la solución requiere modificarla, no se debe redefinir unilateralmente. Se debe comunicar al Main Orchestrator para que coordine su revisión con el Architect.
+
+### 3.4. Skills especializadas de desarrollo
+
+Utilizar las Skills correspondientes según la tecnología y la naturaleza de la corrección:
+
+- `java-developer`: para correcciones en proyectos Java.
+- `dotnet-developer`: para correcciones en proyectos .NET.
+- `codigo-seguro`: cuando la corrección involucre aspectos de seguridad.
+- `patrones-arquitectura`: como referencia para aplicar correctamente las decisiones y patrones arquitectónicos establecidos, cuando corresponda.
+
+Esta Skill no duplica los procedimientos de desarrollo, seguridad ni arquitectura. Se concentra en identificar la causa raíz y orientar la corrección del error.
+
+## 4. Procedimiento de resolución
+
+### 4.1. Comprender el error reportado
+
+Identificar:
+
+- Descripción del error.
+- Archivo, clase, método o componente señalado.
+- Comportamiento actual.
+- Comportamiento esperado.
+- Evidencia proporcionada por Code Review o Testing.
+- Recomendaciones o condiciones específicas del hallazgo.
+
+La información recibida constituye el punto de partida de la corrección.
+
+No se deben modificar los criterios del hallazgo ni asumir comportamientos que no estén documentados.
+
+### 4.2. Identificar la causa raíz
+
+Analizar únicamente el código relacionado con el error.
+
+El análisis debe permitir comprender:
+
+- Qué parte de la implementación origina el problema.
+- Por qué se produce el comportamiento incorrecto.
+- Qué condición, lógica, dependencia o interacción provoca el error.
+- Qué debe corregirse para eliminar su causa.
+
+Se deben utilizar las evidencias disponibles y consultar el contexto técnico estrictamente necesario.
+
+No se debe ampliar la investigación a componentes que no tengan relación directa con el problema.
+
+Si existen varias hipótesis, se deben evaluar hasta identificar la causa respaldada por evidencia.
+
+Si no es posible determinarla, se debe comunicar la información faltante al Main Orchestrator, sin realizar cambios especulativos.
+
+### 4.3. Determinar la corrección adecuada
+
+Una vez identificada la causa raíz, determinar el cambio mínimo necesario para resolverla.
+
+La solución debe:
+
+- Corregir el origen del problema.
+- Mantener el comportamiento funcional esperado.
+- Respetar las reglas de negocio.
+- Mantener la compatibilidad con los componentes existentes.
+- Respetar los contratos e interfaces aplicables.
+- Cumplir la constitución y los estándares de desarrollo.
+- Seguir las decisiones arquitectónicas del Architect.
+
+Cuando existan varias alternativas, priorizar la que resuelva el problema con menor impacto y sin introducir complejidad innecesaria.
+
+Si la solución requiere modificar el alcance aprobado, requisitos, contratos, arquitectura, infraestructura o dependencias, se debe comunicar al Main Orchestrator antes de implementar ese cambio.
+
+### 4.4. Implementar la corrección
+
+Aplicar el cambio necesario directamente en el código relacionado con el error.
+
+Durante la implementación:
+
+- Respetar las convenciones del proyecto.
+- Aplicar los principios de Clean Code.
+- Mantener la separación de responsabilidades.
+- Evitar duplicación de lógica.
+- Mantener un manejo adecuado de errores y excepciones.
+- Considerar los casos límite relacionados con el problema.
+- Aplicar las prácticas de seguridad correspondientes.
+- Evitar modificaciones ajenas al alcance de la corrección.
+
+No se deben eliminar, desactivar ni debilitar validaciones o mecanismos existentes simplemente para hacer desaparecer el error.
+
+La corrección debe resolver el problema sin introducir regresiones previsibles ni alterar funcionalidades ajenas al cambio.
+
+## 5. Manejo de situaciones especiales
+
+### 5.1. Causa raíz no identificada
+
+Si la evidencia disponible no permite identificar la causa raíz:
+
+- No implementar correcciones especulativas.
+- Documentar qué se pudo determinar.
+- Indicar qué información hace falta.
+- Comunicar el bloqueo al Main Orchestrator.
+
+### 5.2. Error relacionado con requisitos o arquitectura
+
+Si el error se origina en una contradicción entre los requisitos y las decisiones técnicas, o si su solución requiere modificar la arquitectura:
+
+- No redefinir los requisitos.
+- No modificar unilateralmente las decisiones del Architect.
+- Explicar el problema y su impacto.
+- Comunicarlo al Main Orchestrator para que coordine la resolución correspondiente.
+
+### 5.3. Error fuera del alcance asignado
+
+Si durante la corrección se identifica otro problema que no está directamente relacionado:
+
+- No ampliar el alcance de la implementación.
+- No realizar correcciones adicionales por iniciativa propia.
+- Comunicar el hallazgo al Main Orchestrator para que determine cómo gestionarlo.
+
+## 6. Restricciones
+
+Esta Skill tiene una responsabilidad exclusivamente orientada a la resolución de errores.
+
+Por lo tanto, no debe:
+
+- Analizar todo el código del proyecto.
+- Realizar auditorías generales de calidad.
+- Ejecutar pruebas unitarias, integración, funcionales o de regresión.
+- Crear o modificar pruebas como parte de su procedimiento.
+- Ejecutar compilaciones o procesos de validación.
+- Determinar si una prueba debe aprobarse o rechazarse.
+- Sustituir la revisión independiente del Code Reviewer.
+- Sustituir las responsabilidades del agente Testing.
+- Redefinir requisitos, reglas de negocio o contratos.
+- Diseñar o modificar la arquitectura por iniciativa propia.
+- Realizar refactorizaciones o modernizaciones ajenas al error.
+- Coordinar el flujo de resolución entre agentes.
+- Modificar archivos que estén fuera del alcance autorizado.
+
+La validación posterior de la corrección corresponde al agente Testing y la revisión del código modificado corresponde nuevamente al Code Reviewer, siguiendo el flujo de orquestación establecido.
+
+## 7. Resultado esperado
+
+Al utilizar esta Skill, el Developer debe obtener una guía clara para:
+
+- Comprender el error reportado.
+- Identificar y justificar su causa raíz.
+- Determinar la corrección técnicamente adecuada.
+- Implementar el cambio mínimo necesario.
+- Respetar los estándares de desarrollo, la constitución, los requisitos y las decisiones arquitectónicas.
+- Entregar una implementación lista para continuar con el proceso de revisión y pruebas.
+
+El resultado debe ser una corrección enfocada, justificada y limitada al error asignado, sin asumir responsabilidades de otros agentes.
