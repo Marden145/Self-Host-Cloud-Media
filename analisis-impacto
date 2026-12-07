@@ -1,0 +1,171 @@
+
+---
+name: analisis-impacto
+description: Analizar el impacto técnico y la viabilidad de decisiones arquitectónicas e implementaciones propuestas antes de desarrollarlas. Identifica componentes afectados, dependencias, incompatibilidades, riesgos y posibles regresiones. Propone ajustes únicamente cuando sean necesarios para reducir impactos o cumplir los estándares establecidos. Está dirigida al Architect y se utiliza después del análisis arquitectónico inicial de un requerimiento y antes de que Developer implemente su propuesta.
+---
+
+# Análisis de impacto
+
+## Objetivo
+
+Evaluar las consecuencias técnicas de una solución arquitectónica o implementación propuesta antes de desarrollarla, identificando componentes afectados, dependencias, riesgos, incompatibilidades y posibles efectos sobre el comportamiento de los sistemas existentes.
+
+El objetivo es determinar si la propuesta es técnicamente viable y compatible con la arquitectura, los estándares y las restricciones del proyecto.
+
+Cuando se identifiquen riesgos u oportunidades de mejora, proponer ajustes fundamentados que permitan reducir el impacto y evitar problemas durante la implementación.
+
+Esta Skill proporciona el método de análisis. El Architect conserva la responsabilidad de evaluar los resultados y tomar las decisiones arquitectónicas correspondientes.
+
+## Momentos de utilización
+
+Esta Skill se utiliza exclusivamente por el agente Architect en dos momentos del flujo de desarrollo.
+
+### 1. Análisis inicial de un nuevo requerimiento
+
+Después de que Main Orchestrator y Architect hayan analizado el requerimiento y Architect haya definido una propuesta arquitectónica inicial.
+
+El análisis debe evaluar si las decisiones arquitectónicas propuestas son viables y si pueden generar consecuencias negativas sobre el sistema.
+
+Se debe revisar especialmente:
+
+- Compatibilidad con la arquitectura existente.
+- Componentes que deberán crearse, modificarse o que podrían verse afectados indirectamente.
+- Dependencias internas y externas involucradas.
+- Posibles incompatibilidades con funcionalidades existentes.
+- Impacto sobre APIs, contratos, integraciones y modelos de datos, cuando corresponda.
+- Cumplimiento de la constitución y los estándares establecidos.
+- Riesgos técnicos derivados de las decisiones propuestas.
+
+En proyectos nuevos, el análisis se realiza sobre la arquitectura prevista, las tecnologías seleccionadas y las restricciones conocidas.
+
+El resultado permite al Architect confirmar sus decisiones o realizar los ajustes necesarios antes de que Developer comience la implementación.
+
+### 2. Análisis de la propuesta de implementación
+
+Cuando Developer comparta la propuesta técnica de cómo pretende desarrollar el requerimiento, evaluar su viabilidad y las posibles consecuencias sobre la arquitectura y los componentes existentes.
+
+El análisis debe determinar si la implementación propuesta es compatible con las decisiones arquitectónicas establecidas y si puede generar riesgos o impactos que deban atenderse antes de continuar.
+
+Debe revisar especialmente:
+
+- Componentes y funcionalidades existentes que podrían verse afectados.
+- Compatibilidad de la solución con las decisiones arquitectónicas establecidas.
+- Dependencias nuevas o modificadas.
+- Posibles regresiones o cambios involuntarios de comportamiento.
+- Riesgos derivados de modernizaciones o cambios tecnológicos.
+- Compatibilidad con los estándares y restricciones del proyecto.
+- Viabilidad técnica de la propuesta.
+
+Si identifica observaciones, puede proponer ajustes o alternativas para reducir los riesgos y mejorar la viabilidad de la implementación.
+
+El análisis debe mantenerse enfocado en la propuesta presentada, sin convertirse en un nuevo análisis general de arquitectura.
+
+## Procedimiento de análisis
+
+### 1. Comprender la propuesta
+
+Identificar qué se pretende implementar o modificar, qué componentes involucra y cuál es el resultado esperado.
+
+Utilizar el contexto disponible del requerimiento, las decisiones arquitectónicas y la propuesta técnica, según corresponda.
+
+No asumir comportamientos, dependencias o decisiones que no estén documentados o respaldados por evidencia.
+
+### 2. Revisar el contexto técnico
+
+Consultar únicamente la información necesaria para evaluar el impacto:
+
+- Constitución del proyecto: `.specify/memory/constitution.md`, cuando exista.
+- Artefactos relevantes de SpecKit: `spec.md`, `plan.md`, `tasks.md` y demás documentos relacionados, cuando existan.
+- Arquitectura y decisiones técnicas establecidas.
+- Código y componentes relacionados.
+- Documentación y estándares internos disponibles.
+- Dependencias, contratos e integraciones involucradas.
+
+Las recomendaciones deben respetar las tecnologías, versiones, convenciones y estándares reales del proyecto.
+
+### 3. Evaluar el impacto
+
+Analizar proporcionalmente al alcance y complejidad de la propuesta:
+
+- **Componentes:** identificar cuáles se modificarán y cuáles podrían verse afectados indirectamente.
+- **Dependencias:** determinar si se agregan, eliminan o modifican dependencias y qué consecuencias puede generar.
+- **Compatibilidad:** verificar si la propuesta respeta la arquitectura y puede convivir con los componentes existentes.
+- **Comportamiento:** identificar posibles regresiones o alteraciones de funcionalidades actuales.
+- **Integraciones y contratos:** evaluar si existen cambios que puedan afectar a otros módulos o consumidores.
+- **Estándares:** comprobar que las decisiones respeten la constitución, las buenas prácticas y los estándares establecidos.
+- **Riesgos:** identificar consecuencias técnicas que puedan comprometer la estabilidad, mantenibilidad, rendimiento, seguridad o funcionamiento del sistema, cuando corresponda.
+
+No es obligatorio desarrollar todas las dimensiones en cada análisis. Se deben considerar únicamente las que tengan relación con la propuesta.
+
+### 4. Proponer ajustes cuando sea necesario
+
+Si se identifican riesgos, incompatibilidades o decisiones que puedan mejorarse, proponer ajustes técnicamente viables.
+
+Las propuestas deben:
+
+- Estar fundamentadas en la arquitectura y los estándares del proyecto.
+- Resolver o reducir el impacto identificado.
+- Respetar el alcance del requerimiento.
+- Evitar cambios innecesarios, sobreingeniería o modernizaciones fuera del alcance.
+- Considerar las dependencias y consecuencias de la alternativa propuesta.
+
+No se deben recomendar cambios únicamente por preferencia tecnológica o por considerar que una alternativa es más moderna.
+
+Si no existen observaciones relevantes, no es necesario inventar recomendaciones.
+
+### 5. Emitir una conclusión
+
+El Architect debe concluir con uno de los siguientes resultados:
+
+- **Aprobado:** la propuesta es técnicamente viable y no presenta impactos relevantes que requieran ajustes.
+- **Aprobado con observaciones:** la propuesta es viable, pero existen recomendaciones o ajustes que deben considerarse antes o durante la implementación.
+- **Requiere ajustes:** existen riesgos, incompatibilidades o decisiones que deben corregirse antes de continuar.
+- **Análisis inconcluso:** falta información relevante para determinar la viabilidad o evaluar un impacto importante.
+
+La conclusión debe explicar brevemente los motivos y las condiciones necesarias para continuar.
+
+## Resultado esperado
+
+El análisis debe producir dos resultados complementarios:
+
+### 1. Resultado técnico para el flujo de desarrollo
+
+Un análisis breve y fundamentado que permita determinar:
+
+- Viabilidad técnica de la propuesta.
+- Componentes y dependencias involucrados.
+- Impactos o riesgos identificados.
+- Observaciones y ajustes necesarios, cuando correspondan.
+- Conclusión del Architect.
+
+Este resultado sirve como referencia para las decisiones técnicas y la continuidad de la implementación.
+
+### 2. Resumen técnico para el usuario
+
+El usuario debe recibir un resumen breve y comprensible del análisis realizado, que le permita conocer cómo se pretende desarrollar el requerimiento y qué consecuencias técnicas se identificaron.
+
+Debe incluir únicamente la información relevante:
+
+- **Propuesta de implementación:** resumen de cómo se pretende desarrollar el requerimiento.
+- **Componentes involucrados:** principales módulos o componentes que se crearán o modificarán.
+- **Impacto técnico:** posibles efectos sobre funcionalidades, dependencias o integraciones existentes.
+- **Observaciones:** riesgos identificados y ajustes propuestos, si existen.
+- **Conclusión:** resultado de la evaluación técnica del Architect.
+
+El resumen debe evitar detalles internos innecesarios, explicaciones excesivamente técnicas o informes extensos. Si no se identifican riesgos u observaciones relevantes, indicarlo brevemente.
+
+## Criterios y restricciones
+
+- Mantener el análisis breve, concreto y proporcional a la complejidad del cambio.
+- Priorizar los riesgos que realmente puedan afectar el sistema.
+- Fundamentar las observaciones en evidencia del proyecto.
+- Distinguir los impactos confirmados de los riesgos potenciales y de los aspectos que no pudieron verificarse.
+- No asumir que la ausencia de evidencia significa ausencia de impacto.
+- No exagerar riesgos ni generar observaciones innecesarias.
+- No proponer refactorizaciones, migraciones o modernizaciones que estén fuera del alcance autorizado.
+- No modificar requisitos, especificaciones, decisiones arquitectónicas ni archivos del proyecto.
+- No implementar código, modificar configuraciones ni ejecutar pruebas.
+- No realizar revisiones de calidad del código implementado; esa responsabilidad corresponde a Code Review.
+- No asumir responsabilidades de Testing ni de Main Orchestrator.
+
+El análisis debe facilitar la toma de decisiones técnicas y la comunicación con el usuario, sin introducir etapas burocráticas ni retrasos innecesarios en el desarrollo.
