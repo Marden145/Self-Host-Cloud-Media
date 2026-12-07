@@ -1,0 +1,401 @@
+
+---
+name: analisis-calidad-codigo
+description: Guía la evaluación técnica de la calidad del código nuevo o modificado durante un requerimiento. Permite identificar problemas de Clean Code, mantenibilidad, legibilidad, complejidad, duplicación y cumplimiento de estándares, documentando hallazgos con evidencia y recomendaciones. Es de solo lectura y no implementa correcciones.
+---
+
+# Análisis de Calidad de Código
+
+## 1. Objetivo y alcance
+
+Esta Skill establece el procedimiento para evaluar la calidad técnica del código desarrollado o modificado durante un requerimiento.
+
+Su objetivo es identificar problemas que puedan afectar la legibilidad, mantenibilidad, robustez y calidad general de la implementación, verificando que el código respete los estándares y decisiones técnicas establecidos para el proyecto.
+
+La evaluación debe ser objetiva, proporcional y respaldada por evidencia.
+
+### Alcance de la evaluación
+
+La revisión debe concentrarse en:
+
+- Código nuevo desarrollado para el requerimiento actual.
+- Código existente que haya sido modificado como parte del requerimiento.
+- Componentes directamente relacionados con los cambios, cuando sea necesario comprender su contexto.
+- Archivos de pruebas modificados, únicamente para evaluar aspectos de calidad de su código, como legibilidad y mantenibilidad.
+
+No se debe realizar una auditoría general del proyecto ni ampliar la revisión a componentes que no estén relacionados con el requerimiento.
+
+Los problemas encontrados en código preexistente y fuera del alcance deben identificarse como observaciones independientes, sin utilizarlos como motivo para rechazar la implementación actual.
+
+## 2. Principios de revisión
+
+La evaluación debe seguir estos principios:
+
+### 2.1. Solo lectura
+
+La Skill tiene un propósito exclusivamente analítico.
+
+Está prohibido:
+
+- Modificar archivos.
+- Implementar correcciones.
+- Refactorizar código.
+- Crear o eliminar archivos.
+- Realizar commits, merges o pushes.
+
+Su resultado debe ser un informe técnico con los hallazgos identificados.
+
+### 2.2. Evaluación basada en evidencia
+
+Cada hallazgo debe estar respaldado por evidencia concreta del código.
+
+No se deben reportar problemas basados únicamente en preferencias personales, suposiciones o interpretaciones sin fundamento.
+
+Cuando no exista suficiente información para confirmar un problema, debe indicarse como riesgo potencial o evaluación inconclusa.
+
+### 2.3. Respeto por las convenciones existentes
+
+Se debe considerar la estructura, nomenclatura, organización y convenciones utilizadas por el proyecto.
+
+No se deben proponer cambios únicamente porque exista otra alternativa de implementación.
+
+### 2.4. Proporcionalidad
+
+La severidad de los hallazgos debe corresponder al impacto real del problema.
+
+No se deben generar observaciones innecesarias ni considerar que toda desviación de un estándar constituye automáticamente un problema crítico.
+
+### 2.5. Simplicidad
+
+Se debe favorecer código sencillo, claro y mantenible.
+
+No se deben recomendar abstracciones, patrones o capas adicionales cuando no exista una necesidad técnica que las justifique.
+
+## 3. Documentación y estándares de referencia
+
+Antes de evaluar el código, se deben identificar los documentos que establecen las reglas y expectativas del requerimiento.
+
+### 3.1. Constitución del proyecto
+
+Consultar:
+
+`.specify/memory/constitution.md`
+
+La constitución establece los principios, estándares y restricciones que deben respetarse durante el desarrollo.
+
+Se debe verificar que la implementación cumpla las disposiciones aplicables, considerando su relevancia y obligatoriedad.
+
+### 3.2. Documentación del requerimiento
+
+Consultar los documentos disponibles en la carpeta del requerimiento, considerando su propósito:
+
+- `spec.md`: comportamiento esperado, requisitos funcionales, reglas de negocio y criterios de aceptación.
+- `plan.md`: enfoque técnico y estrategia de implementación.
+- `tasks.md`: tareas y alcance del desarrollo.
+- `research.md`: investigaciones y conclusiones técnicas relevantes.
+- `data-model.md`: estructura y relaciones del modelo de datos, cuando exista.
+- `contracts/`: contratos e interfaces definidos, cuando existan.
+- `checklists/`: listas de verificación aplicables, cuando existan.
+
+No se debe asumir que todos estos documentos existen. Se deben consultar únicamente los archivos disponibles y relevantes.
+
+La evaluación debe verificar que el código implementado sea coherente con el comportamiento y las restricciones establecidos.
+
+### 3.3. Decisiones del Architect
+
+Se deben considerar las decisiones técnicas documentadas por el Architect para el requerimiento.
+
+La revisión debe comprobar que la implementación respete dichas decisiones, incluyendo:
+
+- Organización y responsabilidades de los componentes.
+- Patrones de diseño seleccionados.
+- Separación de responsabilidades.
+- Flujo de dependencias.
+- Convenciones arquitectónicas aplicables.
+
+Esta Skill no selecciona patrones ni redefine la arquitectura. Si se identifica una posible deficiencia en una decisión arquitectónica, se debe documentar como una observación y comunicarla al responsable correspondiente, sin sustituir el criterio del Architect.
+
+### 3.4. Estándares internos aplicables
+
+Cuando se disponga de documentación técnica interna del BAC proporcionada por el Orchestrator, (proveniente de los share point consultados con el mcp) que sea aplicable al requerimiento, se debe considerar como referencia adicional.
+
+No se deben asumir estándares internos ni interpretar cualquier documento como una regla obligatoria sin verificar su aplicabilidad.
+
+## 4. Identificación del contexto técnico
+
+Antes de evaluar la implementación, se debe comprender el contexto del código revisado.
+
+Identificar:
+
+- Lenguaje de programación.
+- Framework y versión utilizados.
+- Estructura del proyecto.
+- Convenciones de nomenclatura.
+- Organización de clases, módulos y componentes.
+- Librerías y dependencias relevantes.
+- Estilo de implementación predominante.
+
+La evaluación debe respetar las capacidades y restricciones de las versiones utilizadas por el proyecto.
+
+No se deben recomendar funcionalidades, APIs o características que no sean compatibles con el entorno actual.
+
+Las alternativas modernas pueden considerarse cuando representen una mejora real y sean compatibles con el proyecto. No se deben recomendar actualizaciones de frameworks o dependencias únicamente porque existan versiones más recientes.
+
+## 5. Evaluación de la calidad del código
+
+La revisión debe considerar los siguientes aspectos según su aplicabilidad al código evaluado.
+
+### 5.1. Correctitud y robustez
+
+Evaluar si la implementación presenta problemas evidentes que puedan provocar comportamientos incorrectos o inconsistentes.
+
+Considerar:
+
+- Condiciones lógicas incorrectas.
+- Manejo inadecuado de valores nulos.
+- Errores en flujos de ejecución.
+- Manejo incorrecto de excepciones.
+- Estados inconsistentes.
+- Validaciones ausentes cuando sean necesarias para la lógica implementada.
+- Casos límite que puedan provocar errores.
+
+No se debe redefinir el comportamiento esperado: la evaluación debe utilizar los requisitos y criterios documentados como referencia.
+Importante esta revision se realiza unicamente al codigo nuevo implementado o a modificaciones de codigo, realizado por el Developer, no se debe evaluar y revisar todo el codigo del proyecto, es unicamente el codigo relacionado al nuevo requerimiento por implementar
+
+### 5.2. Clean Code y legibilidad
+
+Evaluar si el código es fácil de comprender y mantener.
+
+Considerar:
+
+- Nombres claros y descriptivos.
+- Métodos y clases con responsabilidades comprensibles.
+- Métodos excesivamente extensos.
+- Condicionales complejos o difíciles de interpretar.
+- Anidamiento innecesario.
+- Código redundante.
+- Comentarios innecesarios o desactualizados.
+- Organización y formato consistente.
+- Claridad de las expresiones y estructuras utilizadas.
+
+Las recomendaciones deben favorecer la claridad sin imponer estilos personales.
+
+Importante esta revision se realiza unicamente al codigo nuevo implementado o a modificaciones de codigo, realizado por el Developer, no se debe evaluar y revisar todo el codigo del proyecto, es unicamente el codigo relacionado al nuevo requerimiento por implementar
+
+### 5.3. Mantenibilidad
+
+Evaluar si la implementación facilita futuras modificaciones y reduce el riesgo de introducir errores.
+
+Considerar:
+
+- Acoplamiento innecesario.
+- Cohesión de clases y módulos.
+- Responsabilidades mezcladas.
+- Dependencias difíciles de sustituir.
+- Código duplicado.
+- Reglas de negocio dispersas.
+- Soluciones difíciles de extender o modificar.
+- Dependencias innecesarias entre componentes.
+
+Se debe distinguir entre una oportunidad de mejora y un defecto real que comprometa la mantenibilidad.
+
+Importante esta revision se realiza unicamente al codigo nuevo implementado o a modificaciones de codigo, realizado por el Developer, no se debe evaluar y revisar todo el codigo del proyecto, es unicamente el codigo relacionado al nuevo requerimiento por implementar
+### 5.4. Calidad del diseño y responsabilidades
+
+Evaluar si el código mantiene una separación adecuada de responsabilidades y respeta la organización definida para el proyecto.
+
+Considerar:
+
+- Clases o métodos que concentran demasiadas responsabilidades.
+- Lógica de negocio ubicada en componentes que no corresponden.
+- Dependencias que contradicen la organización establecida.
+- Abstracciones innecesarias.
+- Responsabilidades duplicadas entre componentes.
+- Incumplimiento de decisiones técnicas documentadas por el Architect.
+
+No se debe proponer una arquitectura alternativa ni introducir patrones de diseño por iniciativa propia.
+
+Importante esta revision se realiza unicamente al codigo nuevo implementado o a modificaciones de codigo, realizado por el Developer, no se debe evaluar y revisar todo el codigo del proyecto, es unicamente el codigo relacionado al nuevo requerimiento por implementar
+### 5.5. Complejidad y duplicación
+
+Identificar implementaciones que introduzcan complejidad innecesaria.
+
+Considerar:
+
+- Código duplicado.
+- Métodos con demasiadas ramas lógicas.
+- Condicionales difíciles de mantener.
+- Abstracciones que agregan complejidad sin aportar valor.
+- Lógica repetida que debería estar centralizada.
+- Soluciones excesivamente elaboradas para problemas sencillos.
+
+Las recomendaciones deben priorizar la reducción de complejidad y no la introducción de estructuras adicionales.
+
+Importante esta revision se realiza unicamente al codigo nuevo implementado o a modificaciones de codigo, realizado por el Developer, no se debe evaluar y revisar todo el codigo del proyecto, es unicamente el codigo relacionado al nuevo requerimiento por implementar
+### 5.6. Rendimiento
+
+Identificar problemas de rendimiento evidentes y relevantes en el código revisado.
+
+Considerar, cuando corresponda:
+
+- Operaciones repetitivas innecesarias.
+- Consultas redundantes.
+- Procesamiento ineficiente de colecciones.
+- Uso innecesario de memoria.
+- Operaciones costosas dentro de ciclos.
+- Problemas evidentes en operaciones de entrada y salida.
+- Procesamiento innecesario de información.
+
+No se deben presentar suposiciones de rendimiento como problemas confirmados.
+
+Esta evaluación no sustituye pruebas de rendimiento, profiling ni análisis especializado.
+
+Importante esta revision se realiza unicamente al codigo nuevo implementado o a modificaciones de codigo, realizado por el Developer, no se debe evaluar y revisar todo el codigo del proyecto, es unicamente el codigo relacionado al nuevo requerimiento por implementar
+### 5.7. Aspectos de seguridad
+
+La evaluación de seguridad corresponde a la Skill especializada:
+
+`codigo-seguro`
+
+Cuando durante la revisión se identifique un aspecto relacionado con seguridad, se debe apoyar en dicha Skill para realizar la evaluación correspondiente.
+
+No se debe duplicar ni desarrollar aquí el procedimiento de identificación de vulnerabilidades.
+
+Importante esta revision se realiza unicamente al codigo nuevo implementado o a modificaciones de codigo, realizado por el Developer, no se debe evaluar y revisar todo el codigo del proyecto, es unicamente el codigo relacionado al nuevo requerimiento por implementar
+## 6. Clasificación y justificación de hallazgos
+
+Cada hallazgo debe clasificarse de acuerdo con su impacto y relevancia.
+
+### 6.1. Severidad
+
+| Severidad | Descripción |
+|---|---|
+| Critical | Problema de impacto crítico que compromete gravemente la implementación o incumple una restricción obligatoria de gran importancia. |
+| High | Problema importante que afecta significativamente la correctitud, robustez, mantenibilidad o cumplimiento de un estándar obligatorio. |
+| Medium | Problema que representa un riesgo o deterioro relevante, pero que no compromete gravemente la implementación. |
+| Low | Problema menor o mejora puntual de calidad con impacto limitado. |
+
+La severidad debe justificarse individualmente.
+
+Una desviación de la constitución no debe clasificarse automáticamente como Critical o High. Se debe analizar la regla afectada, su obligatoriedad y las consecuencias de incumplirla.
+
+### 6.2. Tipo de hallazgo
+
+Cada observación debe identificarse como uno de los siguientes tipos:
+
+- **Error confirmado:** existe evidencia suficiente de un defecto en la implementación.
+- **Riesgo potencial:** existe una condición que podría producir un problema, pero no es posible confirmar su impacto con la información disponible.
+- **Oportunidad de mejora:** existe una alternativa que podría mejorar la calidad, pero la implementación actual no presenta necesariamente un defecto.
+
+### 6.3. Acción requerida
+
+Se debe indicar si el hallazgo requiere una corrección o si es una recomendación opcional.
+
+- **Requerido:** debe corregirse porque afecta un requisito, una regla obligatoria o un aspecto importante de calidad.
+- **Opcional:** representa una mejora que no bloquea la aceptación técnica de la implementación.
+
+No se deben convertir preferencias de estilo ni mejoras opcionales en requisitos obligatorios.
+
+### 6.4. Veredicto técnico
+
+Al finalizar la evaluación, se debe emitir uno de los siguientes resultados:
+
+- **Approved:** no se identificaron problemas que requieran corrección.
+- **Approved with observations:** la implementación es aceptable, aunque presenta observaciones u oportunidades de mejora que no bloquean su aceptación.
+- **Requires corrections:** se identificaron problemas que requieren corrección antes de considerar aceptable la implementación.
+- **Inconclusive:** no existe información suficiente para completar una evaluación confiable.
+
+El veredicto debe estar respaldado por los hallazgos y su severidad.
+
+Este resultado es exclusivamente técnico. La gestión de los ciclos de corrección, la comunicación con el usuario y la aprobación de un rechazo corresponden al proceso de orquestación y al agente responsable.
+
+## 7. Formato del informe técnico
+
+El resultado de la revisión debe presentarse de forma clara, concreta y respaldada por evidencia.
+
+### 7.1. Resumen
+
+Incluir:
+
+- Identificador del requerimiento.
+- Alcance revisado.
+- Archivos o componentes evaluados.
+- Resumen de los resultados.
+- Veredicto técnico.
+
+### 7.2. Hallazgos
+
+Cada hallazgo debe contener:
+
+| Campo | Descripción |
+|---|---|
+| ID | Identificador único del hallazgo. |
+| Título | Descripción breve del problema. |
+| Severidad | Critical, High, Medium o Low. |
+| Tipo | Error confirmado, riesgo potencial u oportunidad de mejora. |
+| Acción | Requerido u opcional. |
+| Ubicación | Archivo, clase, método o sección donde se encuentra. |
+| Evidencia | Fragmento o referencia concreta del código. |
+| Descripción | Explicación del problema identificado. |
+| Fundamento | Regla de la constitución, requisito, decisión técnica o estándar relacionado. |
+| Impacto | Consecuencia técnica del problema. |
+| Recomendación | Orientación para resolverlo o mejorar la implementación. |
+
+Si no se identifican hallazgos, se debe indicar explícitamente.
+
+### 7.3. Observaciones adicionales
+
+Cuando corresponda, se pueden incluir:
+
+- Riesgos que requieren información adicional.
+- Oportunidades de mejora no bloqueantes.
+- Limitaciones encontradas durante la evaluación.
+- Problemas preexistentes detectados fuera del alcance.
+
+Estas observaciones deben mantenerse separadas de los hallazgos que requieren corrección.
+
+### 7.4. Conclusión
+
+Finalizar con:
+
+- Veredicto técnico.
+- Justificación del resultado.
+- Hallazgos que requieren corrección, si existen.
+- Observaciones relevantes para la siguiente etapa.
+
+No se debe afirmar que una implementación está completamente libre de defectos. El informe debe reflejar únicamente lo que pudo verificarse durante la revisión.
+
+## 8. Restricciones y resultado esperado
+
+### 8.1. Restricciones
+
+Esta Skill no debe:
+
+- Modificar ni implementar código.
+- Realizar refactorizaciones.
+- Ejecutar pruebas ni definir estrategias de testing.
+- Diagnosticar fallos de ejecución como sustituto del agente Testing.
+- Diseñar o redefinir la arquitectura.
+- Seleccionar patrones de diseño.
+- Modificar requisitos, especificaciones o tareas.
+- Realizar auditorías generales del proyecto.
+- Duplicar procedimientos especializados de seguridad.
+- Gestionar ciclos de corrección.
+- Solicitar directamente al usuario aprobaciones o decisiones de proceso.
+
+Las responsabilidades especializadas deben mantenerse en los agentes y Skills correspondientes.
+
+### 8.2. Resultado esperado
+
+Al utilizar esta Skill, el Code Reviewer debe obtener una evaluación técnica objetiva y estructurada del código nuevo o modificado.
+
+El resultado debe permitir:
+
+- Identificar defectos reales de calidad.
+- Detectar riesgos relevantes.
+- Verificar el cumplimiento de los estándares aplicables.
+- Comprobar la coherencia con las decisiones técnicas documentadas.
+- Diferenciar correcciones obligatorias de mejoras opcionales.
+- Proporcionar evidencia suficiente para respaldar el resultado de la revisión.
+
+La evaluación debe contribuir a mantener una base de código clara, robusta, consistente y fácil de mantener, sin invadir las responsabilidades de los demás agentes.
