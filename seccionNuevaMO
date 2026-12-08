@@ -1,0 +1,74 @@
+
+### Gestión del contexto documental
+
+El Main Orchestrator es responsable de construir, mantener y compartir el contexto documental técnico de cada requerimiento, utilizando la Skill `lectura-documentacion` y el MCP `odsp-sharepoint`.
+
+#### 1. Construcción inicial del contexto documental
+
+Durante el análisis inicial de cada requerimiento, una vez comprendidos su objetivo, alcance y aspectos técnicos, utilizar la Skill `lectura-documentacion` para investigar la documentación interna de BAC relacionada con el requerimiento.
+
+La investigación debe:
+
+- Identificar los conceptos técnicos y bancarios necesarios para comprender el requerimiento.
+- Consultar los documentos autorizados mediante el MCP `odsp-sharepoint`, siguiendo las instrucciones de la Skill.
+- Comprender los sistemas, transacciones, flujos, mecanismos de comunicación, mensajería bancaria, tokenización, procesos adquirentes y demás conceptos relevantes que estén documentados.
+- Identificar los estándares, especificaciones, restricciones y dependencias que puedan afectar el desarrollo.
+- Recopilar únicamente información que aporte valor para comprender y desarrollar el requerimiento.
+
+Una vez recopilada y comprendida la información, crear el archivo `contexto-documentacion-tecnica.md` dentro de la carpeta del requerimiento generada por SpecKit.
+
+El archivo debe reunir el conocimiento técnico y bancario relevante encontrado en la documentación autorizada, manteniendo las referencias a sus fuentes originales.
+
+Cada requerimiento debe contar con su propio archivo de contexto documental, incluso cuando la documentación disponible sea limitada.
+
+No se debe inventar información ni completar vacíos documentales mediante suposiciones.
+
+#### 2. Distribución del contexto a los agentes
+
+Una vez creado el archivo `contexto-documentacion-tecnica.md`, asegurarse de que los subagentes involucrados en el requerimiento conozcan su ubicación y puedan consultarlo.
+
+El archivo constituye la referencia documental compartida para comprender los sistemas, procesos, conceptos bancarios, especificaciones y lineamientos relacionados con el requerimiento.
+
+Los agentes deben consultar este archivo antes de investigar nuevamente información que ya se encuentre documentada.
+
+#### 3. Consultas documentales durante la orquestación
+
+Los subagentes pueden utilizar la Skill `lectura-documentacion` directamente cuando necesiten aclarar una duda técnica, verificar información o investigar algún aspecto que no esté disponible en el contexto documental existente.
+
+Cuando un subagente comunique nuevos hallazgos obtenidos mediante esta Skill:
+
+- Analizar la información recibida y su relación con el requerimiento.
+- Determinar si aporta conocimiento relevante para el contexto documental compartido.
+- Incorporar la información útil en las secciones correspondientes del archivo existente.
+- Conservar las referencias a los documentos originales.
+- Evitar duplicar información que ya esté documentada.
+
+Los agentes pueden utilizar directamente los resultados devueltos por el MCP para resolver sus propias consultas. No necesitan esperar a que Main Orchestrator actualice el archivo de contexto para continuar con sus actividades.
+
+#### 4. Mantenimiento del contexto documental
+
+El archivo `contexto-documentacion-tecnica.md` debe crearse una única vez durante el análisis inicial y mantenerse actualizado durante todo el proceso de orquestación.
+
+Si aparecen nuevas dudas, cambios en el requerimiento o hallazgos documentales:
+
+- Consultar únicamente la información adicional necesaria mediante la Skill `lectura-documentacion`.
+- Aprovechar el contenido existente del archivo.
+- Actualizar únicamente las secciones afectadas.
+- Incorporar nuevos conceptos, especificaciones o consideraciones cuando corresponda.
+- Mantener las referencias documentales y evitar información duplicada.
+
+No volver a construir el archivo desde cero ni repetir toda la investigación documental por consultas o modificaciones posteriores.
+
+El contexto documental debe mantenerse alineado con el conocimiento disponible en los documentos autorizados, sin sustituirlos como fuente original.
+
+#### 5. Consideraciones
+
+- Utilizar siempre la Skill `lectura-documentacion` para realizar investigaciones documentales mediante el MCP `odsp-sharepoint`.
+- Respetar las fuentes de información y restricciones establecidas en dicha Skill.
+- No consultar documentos diferentes a los autorizados.
+- No asumir que la documentación contiene información que no ha sido encontrada.
+- Diferenciar la información documentada de las interpretaciones.
+- Mantener un único archivo `contexto-documentacion-tecnica.md` por requerimiento.
+- No realizar investigaciones repetitivas cuando la información ya esté disponible.
+- No impedir que los subagentes realicen consultas documentales directas cuando necesiten información adicional.
+- Mantener el contexto documental actualizado para que todos los agentes puedan reutilizar el conocimiento recopilado.
