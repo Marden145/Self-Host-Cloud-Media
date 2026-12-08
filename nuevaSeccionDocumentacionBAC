@@ -1,0 +1,14 @@
+
+### Documentación técnica de BAC
+
+Para el requerimiento en desarrollo, consultar el archivo `contexto-documentacion-tecnica.md` ubicado en la carpeta del requerimiento.
+
+Este documento contiene el conocimiento técnico y bancario recopilado de la documentación interna de BAC y constituye la referencia principal para comprender los sistemas, procesos, transacciones, flujos, conceptos, especificaciones y lineamientos relacionados con el requerimiento.
+
+Utilizar esta información como referencia durante las actividades asignadas, procurando aprovechar el conocimiento ya recopilado y evitar investigaciones documentales repetitivas.
+
+Si durante el desarrollo de sus responsabilidades surge una duda técnica importante, necesita verificar un concepto específico o requiere información adicional sobre algún proceso o funcionamiento de los sistemas de BAC que no esté suficientemente explicado en el contexto documental, puede utilizar la Skill `lectura-documentacion` para consultar los documentos autorizados mediante el MCP `odsp-sharepoint`.
+
+Las consultas adicionales deben responder a una necesidad técnica concreta. No utilizar esta Skill para repetir información que ya se encuentre documentada ni para realizar investigaciones generales que no sean necesarias para la actividad.
+
+Cuando obtenga información adicional relevante para el requerimiento, comunicar los hallazgos al Main Orchestrator para que evalúe su incorporación al archivo `contexto-documentacion-tecnica.md` existente.
