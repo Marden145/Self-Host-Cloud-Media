@@ -1,0 +1,235 @@
+
+---
+name: lectura-documentacion
+description: Consultar, interpretar y organizar información técnica de BAC mediante el MCP odsp-sharepoint (OneDrive y SharePoint). Permite construir el contexto documental específico de cada requerimiento y realizar consultas especializadas sobre transacciones, tokenización, mensajería bancaria, sistemas, procesos, estándares y flujos bancarios, utilizando exclusivamente los documentos organizacionales autorizados.
+---
+
+# Lectura de documentación
+
+## Objetivo
+
+Consultar y comprender la documentación técnica interna de BAC mediante el MCP de OneDrive y SharePoint, identificado en la configuración como `odsp-sharepoint`.
+
+La información recopilada debe permitir que los agentes comprendan los conceptos técnicos, estándares, especificaciones, sistemas, procesos y flujos bancarios relacionados con cada requerimiento, para aplicar correctamente el conocimiento documentado por la organización durante el desarrollo.
+
+El conocimiento obtenido debe organizarse en un archivo específico por requerimiento, que sirva como referencia compartida durante todo el proceso de desarrollo.
+
+También debe permitir consultas documentales especializadas cuando algún agente necesite aclarar, ampliar o verificar información que no esté disponible en el contexto documental existente.
+
+## Fuentes de información
+
+La única fuente autorizada para realizar consultas documentales mediante el MCP `odsp-sharepoint` son los siguientes documentos disponibles en OneDrive y SharePoint:
+
+1. `GCOM-CSPeCommerce-Transacciones-Tokenizadas`
+2. `GCOM-MediosPagoAdquirente-API3DS`
+3. `GCOM-CSPeCommerce-TokenReq-CargosAvanzados`
+4. `GCOM-CSPeCommerce-RespuestaExtendidaMarca`
+
+Estos documentos constituyen las fuentes de conocimiento organizacional que deben utilizarse para investigar y comprender la información técnica relacionada con los requerimientos.
+
+No se deben utilizar otros documentos, archivos, sitios web, fuentes externas o repositorios como fuentes alternativas o complementarias de información documental.
+
+## Restricciones de consulta documental
+
+El MCP `odsp-sharepoint` únicamente tiene permitido consultar y utilizar la información contenida en los cuatro documentos especificados en la sección **Fuentes de información**.
+
+Se debe cumplir lo siguiente:
+
+- Consultar exclusivamente los cuatro documentos autorizados.
+- No realizar búsquedas generales en SharePoint para obtener información de otros documentos.
+- No utilizar otros archivos de OneDrive o SharePoint, aunque parezcan relacionados con el requerimiento.
+- No complementar información con sitios web, documentación externa u otras fuentes.
+- No presentar conocimientos generales del modelo como si fueran especificaciones o lineamientos oficiales de BAC.
+- No inventar información para completar vacíos documentales.
+- Si los documentos autorizados no contienen la información necesaria, comunicar que no fue posible encontrarla en las fuentes disponibles.
+
+La información obtenida debe estar respaldada por el contenido de alguno de los cuatro documentos autorizados.
+
+## Modalidades de utilización
+
+### 1. Construcción del contexto documental del requerimiento
+
+Durante el análisis inicial de cada requerimiento, recopilar y comprender la información de los documentos autorizados que esté relacionada con los aspectos técnicos y organizacionales que deben considerarse durante su implementación.
+
+El conocimiento recopilado debe organizarse en un archivo denominado:
+
+`contexto-documentacion-tecnica.md`
+
+Este archivo debe crearse dentro de la carpeta del requerimiento generada por SpecKit.
+
+Cada requerimiento debe contar con su propio archivo de contexto documental. No se debe crear un documento general que agrupe la documentación de diferentes requerimientos.
+
+La recopilación debe permitir comprender, cuando corresponda:
+
+- Qué sistemas, aplicaciones y componentes de BAC están involucrados.
+- Cómo funcionan los procesos y flujos relacionados con el requerimiento.
+- Los conceptos técnicos y bancarios necesarios para comprender el funcionamiento de los sistemas.
+- La información relacionada con transacciones bancarias y sus respectivos flujos.
+- Los mecanismos de comunicación e intercambio de mensajes entre los sistemas de BAC, los clientes y los participantes involucrados.
+- Los conceptos y mecanismos relacionados con la tokenización y los tokens de red.
+- La mensajería bancaria, sus estructuras, campos, datos y comportamientos relevantes.
+- Los procesos de pagos adquirentes y sus particularidades técnicas.
+- Los cargos avanzados y los mecanismos relacionados con su procesamiento.
+- Las respuestas de las marcas y los comportamientos asociados.
+- Los protocolos, formatos, contratos y especificaciones técnicas documentadas.
+- Los estándares y lineamientos que deben respetarse.
+- Las integraciones, dependencias, restricciones y condiciones particulares que puedan afectar la implementación.
+
+El objetivo es recopilar el conocimiento técnico y bancario relevante que esté disponible en los documentos autorizados, no limitarse únicamente a los conceptos mencionados explícitamente en el requerimiento.
+
+Se debe identificar información que permita comprender cómo funcionan los sistemas y procesos bancarios de BAC, incluyendo conceptos relacionados con transacciones, mensajería, comunicación, procesamiento y flujos de operación.
+
+No se debe recopilar indiscriminadamente todo el contenido de los documentos. Se debe identificar y organizar la información que aporte valor para comprender el requerimiento y su contexto técnico.
+
+#### Estructura sugerida del contexto documental
+
+El archivo puede organizarse utilizando las siguientes secciones, siempre que exista información relevante para desarrollarlas:
+
+- **Contexto general:** conceptos técnicos y bancarios de BAC relacionados con el requerimiento.
+- **Sistemas involucrados:** explicación de los sistemas, aplicaciones, servicios y componentes relevantes.
+- **Conceptos bancarios y técnicos:** fundamentos, terminología, identificadores, campos y datos importantes para comprender los procesos y sistemas.
+- **Transacciones y flujos bancarios:** descripción de los tipos de transacciones, sus etapas, participantes, mensajes y comportamientos.
+- **Mensajería y comunicación:** estructuras de mensajes, protocolos, campos, respuestas y mecanismos de comunicación entre los sistemas y participantes involucrados.
+- **Tokenización y tokens de red:** conceptos, componentes, identificadores, procesos y mecanismos relacionados con la tokenización.
+- **Pagos adquirentes y cargos avanzados:** funcionamiento y especificaciones documentadas de los procesos relacionados.
+- **Respuestas de marcas:** estructuras, campos, códigos y comportamientos de las respuestas documentadas.
+- **Estándares y lineamientos:** reglas técnicas y organizacionales que deben respetarse.
+- **Especificaciones técnicas:** protocolos, contratos, formatos, reglas y condiciones documentadas.
+- **Integraciones y dependencias:** explicación de cómo interactúan los sistemas y componentes involucrados.
+- **Restricciones y consideraciones:** limitaciones técnicas y aspectos que deben tomarse en cuenta.
+- **Referencias documentales:** identificación de los documentos originales y las secciones que respaldan la información recopilada.
+
+Estas secciones son una guía de organización, no una estructura obligatoria.
+
+No es necesario incluir todas las secciones en cada requerimiento. Se deben incorporar únicamente aquellas que tengan información relevante y respaldada por los documentos consultados.
+
+Si la documentación disponible no contiene información suficiente sobre algún aspecto, no se debe inventar contenido ni desarrollar explicaciones sin fundamento para completar la estructura.
+
+Se debe priorizar la comprensión de los conceptos técnicos y bancarios importantes que sí estén documentados, aunque la información sea parcial.
+
+Si la documentación disponible es limitada, el archivo debe reflejar el conocimiento que fue posible recopilar e identificar claramente sus limitaciones.
+
+#### Creación y mantenimiento del archivo
+
+El archivo `contexto-documentacion-tecnica.md` se crea una única vez durante el análisis inicial del requerimiento.
+
+Una vez creado, debe conservarse durante todo el flujo de orquestación.
+
+Si durante la implementación, revisión o pruebas aparecen dudas, nueva información o modificaciones relacionadas con la documentación:
+
+- Consultar únicamente la información adicional necesaria en los cuatro documentos autorizados.
+- Aprovechar el contenido que ya existe en el archivo.
+- Incorporar los nuevos hallazgos en las secciones correspondientes.
+- Corregir o complementar información cuando existan nuevas evidencias.
+- Actualizar las referencias documentales cuando corresponda.
+
+No se debe volver a crear el archivo desde cero ni repetir toda la investigación documental por consultas puntuales o cambios durante el flujo.
+
+El mantenimiento del archivo debe ser incremental y conservar la información relevante recopilada anteriormente.
+
+
+
+## Procedimiento de consulta
+
+### 1. Identificar la necesidad de información
+
+Determinar qué información técnica se necesita y cómo se relaciona con el requerimiento o la actividad que se está realizando.
+
+Identificar los sistemas, procesos, tecnologías, estándares o conceptos bancarios que deben investigarse.
+
+Evitar búsquedas generales cuando sea posible realizar consultas específicas.
+
+### 2. Localizar la documentación autorizada
+
+Utilizar las herramientas disponibles del MCP `odsp-sharepoint` para localizar los documentos autorizados relacionados con la necesidad identificada.
+
+Las consultas deben limitarse exclusivamente a:
+
+- `GCOM-CSPeCommerce-Transacciones-Tokenizadas`
+- `GCOM-MediosPagoAdquirente-API3DS`
+- `GCOM-CSPeCommerce-TokenReq-CargosAvanzados`
+- `GCOM-CSPeCommerce-RespuestaExtendidaMarca`
+
+Verificar que el contenido del documento realmente respalde la información que se necesita.
+
+No consultar otros documentos ni utilizar fuentes alternativas.
+
+### 3. Consultar y comprender el contenido
+
+Leer los apartados relevantes de los documentos identificados y extraer la información necesaria para comprender su significado y aplicación.
+
+Se debe:
+
+- Interpretar el contenido considerando su contexto técnico y bancario.
+- Identificar requisitos, restricciones, reglas y especificaciones.
+- Comprender las relaciones entre sistemas, componentes, participantes y procesos.
+- Identificar los conceptos técnicos y bancarios necesarios para comprender el funcionamiento de los sistemas.
+- Comprender los flujos de transacciones y los mecanismos de intercambio de mensajes cuando estén documentados.
+- Diferenciar los lineamientos obligatorios de las recomendaciones y ejemplos.
+- Identificar condiciones, excepciones o limitaciones que puedan afectar su aplicación.
+
+No presentar interpretaciones personales como si fueran especificaciones oficiales.
+
+Cuando la información disponible sea insuficiente, no completar los vacíos mediante suposiciones.
+
+### 4. Organizar y transmitir el conocimiento
+
+Presentar la información de manera clara, estructurada y proporcional a la complejidad del requerimiento o consulta.
+
+Cuando se construya o actualice el contexto documental, incluir la información relevante que haya sido respaldada por los documentos autorizados.
+
+Se debe:
+
+- Explicar los conceptos técnicos y bancarios en lugar de limitarse a copiar fragmentos.
+- Mantener el contexto necesario para comprender los sistemas y procesos.
+- Identificar los estándares y restricciones aplicables.
+- Conservar las referencias a los documentos originales.
+- Diferenciar hechos documentados e interpretaciones.
+- Evitar información repetitiva o que no aporte valor al requerimiento.
+
+Cuando se trate de una consulta especializada, responder directamente al agente que realizó la consulta utilizando los resultados obtenidos del MCP.
+
+## Criterios de utilización
+
+- Consultar exclusivamente los cuatro documentos autorizados.
+- Utilizar el MCP `odsp-sharepoint` para acceder a la documentación de OneDrive y SharePoint.
+- Crear un archivo de contexto documental independiente para cada requerimiento.
+- Crear el archivo durante el análisis inicial y mantenerlo mediante actualizaciones incrementales.
+- No reconstruir el archivo desde cero por consultas o modificaciones posteriores.
+- No considerar obligatorias todas las secciones de la estructura sugerida.
+- Priorizar la información técnica y bancaria valiosa que esté disponible, aunque la documentación sea incompleta.
+- No inventar estándares, especificaciones, comportamientos o restricciones.
+- Priorizar la reutilización del contexto documental compartido.
+- Mantener trazabilidad entre la información proporcionada y sus fuentes originales.
+- Diferenciar hechos documentados de interpretaciones.
+- No utilizar otros documentos, fuentes externas o información no autorizada para complementar las consultas.
+- Comunicar cuando los documentos autorizados no contengan información suficiente para responder.
+- No compartir información que no sea relevante para el requerimiento o la actividad.
+
+## Responsabilidades y límites
+
+Esta Skill se limita a consultar, interpretar, organizar, documentar y transmitir conocimiento respaldado por los cuatro documentos autorizados.
+
+No debe:
+
+- Consultar documentos diferentes a los especificados en las fuentes de información.
+- Utilizar fuentes externas o alternativas para complementar la documentación.
+- Definir o modificar requisitos funcionales.
+- Tomar decisiones arquitectónicas.
+- Recomendar patrones de arquitectura por cuenta propia.
+- Definir cómo debe implementarse una solución.
+- Implementar o modificar código.
+- Realizar revisiones de calidad o seguridad del código.
+- Ejecutar pruebas.
+- Coordinar el flujo de trabajo entre agentes.
+- Sustituir el criterio técnico de los agentes responsables de cada actividad.
+
+La información obtenida debe utilizarse como referencia para cumplir las responsabilidades de cada agente, respetando los estándares y especificaciones documentados.
+
+## Resultado esperado
+
+Un contexto documental específico para cada requerimiento, que reúna el conocimiento técnico y bancario relevante que haya sido posible recopilar de los cuatro documentos autorizados.
+
+El archivo debe permitir que todos los agentes comprendan los conceptos, sistemas, transacciones, flujos bancarios, mecanismos de mensajería, tokenización, procesos adquirentes, especificaciones y restricciones relacionados con el requerimiento.
+
+También debe permitir consultas especializadas mediante el MCP `odsp-sharepoint`, donde cada agente pueda obtener directamente respuestas respaldadas por la documentación autorizada y comunicar los nuevos hallazgos relevantes al Main Orchestrator para mantener actualizado el contexto compartido.
