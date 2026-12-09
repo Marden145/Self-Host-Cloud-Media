@@ -1,0 +1,78 @@
+
+## Logging, monitoreo y observabilidad
+
+El desarrollo de aplicaciones y servicios .NET debe incorporar mecanismos adecuados de logging, monitoreo y observabilidad cuando estos aporten valor para la operación, el diagnóstico de incidentes, el seguimiento de procesos o la trazabilidad del comportamiento del sistema.
+
+La implementación debe ser proporcional a la criticidad, complejidad y contexto del componente desarrollado. El objetivo es facilitar el análisis y mantenimiento del software sin introducir instrumentación innecesaria, generar ruido operativo o afectar el rendimiento.
+
+### 1. Logging
+
+Utilizar los mecanismos de logging disponibles en el proyecto, priorizando las abstracciones y herramientas existentes, como `Microsoft.Extensions.Logging` cuando corresponda.
+
+- Generar logs claros, descriptivos y coherentes que permitan comprender qué ocurrió y en qué contexto.
+- Utilizar niveles apropiados (`Trace`, `Debug`, `Information`, `Warning`, `Error` o los definidos por el proyecto), de acuerdo con la importancia del evento.
+- Registrar errores y excepciones relevantes, conservando la información necesaria para diagnosticar su causa.
+- Preferir logging estructurado mediante parámetros y propiedades, evitando construir mensajes que dificulten la consulta y clasificación de eventos.
+- Incluir información contextual útil cuando sea necesario, como identificadores de operación, correlación o entidades de negocio, siempre que no exponga información sensible.
+- Evitar registrar repetidamente la misma excepción en múltiples capas. Registrar el error en el punto donde pueda gestionarse o donde exista suficiente contexto para diagnosticarlo.
+- No registrar eventos rutinarios o exitosos sin una justificación operativa.
+
+### 2. Monitoreo y observabilidad
+
+Facilitar la observabilidad de los componentes y flujos relevantes de la aplicación, considerando las capacidades y herramientas disponibles en el proyecto.
+
+Evaluar la incorporación de mecanismos como:
+
+- **Trazabilidad:** permitir seguir solicitudes y operaciones a través de los componentes involucrados, utilizando los mecanismos de correlación y tracing existentes cuando sea necesario.
+- **Métricas:** registrar indicadores cuantificables cuando aporten información útil sobre rendimiento, volumen de operaciones, errores, latencia o comportamiento de procesos críticos.
+- **Eventos relevantes:** permitir identificar situaciones importantes del ciclo de vida de la aplicación y de los procesos de negocio.
+- **Monitoreo de dependencias:** facilitar el diagnóstico de interacciones relevantes con bases de datos, servicios externos u otros componentes cuando su comportamiento pueda afectar la operación.
+- **Diagnóstico de errores:** proporcionar información suficiente para identificar fallas, degradaciones de rendimiento y comportamientos anómalos.
+
+Cuando el proyecto utilice herramientas compatibles, considerar mecanismos como `Activity`, `ActivitySource` u OpenTelemetry para trazabilidad, así como las soluciones de métricas y monitoreo ya adoptadas por el proyecto.
+
+No incorporar nuevas plataformas, dependencias o mecanismos de instrumentación sin una necesidad justificada y respetando las decisiones arquitectónicas existentes.
+
+### 3. Criterios para evitar la instrumentación excesiva
+
+La incorporación de logging y observabilidad debe responder a una necesidad concreta.
+
+Priorizar su implementación en:
+
+- Flujos de negocio críticos o de alta relevancia operativa.
+- Operaciones que interactúan con servicios externos, bases de datos o sistemas distribuidos cuando sea necesario diagnosticar sus resultados.
+- Procesos asíncronos, tareas programadas o procesos de larga duración cuyo seguimiento aporte valor.
+- Operaciones que puedan presentar fallas relevantes, degradaciones de rendimiento o comportamientos difíciles de diagnosticar.
+- Puntos de entrada y límites entre componentes donde sea necesario conservar contexto o trazabilidad.
+
+Evitar:
+
+- Agregar logs a cada método o función por defecto.
+- Registrar cada paso de un proceso cuando no aporte información relevante.
+- Generar logs repetitivos dentro de ciclos o procesos de alta frecuencia.
+- Incorporar métricas o trazas para operaciones triviales sin una justificación técnica.
+- Registrar una misma excepción en múltiples capas sin aportar contexto adicional.
+- Introducir dependencias o infraestructura de observabilidad únicamente para cumplir formalmente con este lineamiento.
+
+Antes de instrumentar un componente, evaluar si la información generada permitirá tomar decisiones operativas, diagnosticar problemas o comprender mejor el comportamiento del sistema.
+
+### 4. Seguridad y calidad de la información
+
+- Nunca registrar credenciales, contraseñas, tokens, secretos, datos personales ni información confidencial.
+- Aplicar enmascaramiento o anonimización cuando sea necesario registrar referencias a información sensible.
+- Evitar incluir objetos completos, solicitudes, respuestas o payloads que puedan contener información confidencial.
+- No utilizar los logs como mecanismo para almacenar información de negocio que debería persistirse mediante los componentes correspondientes.
+- Evitar que el logging afecte innecesariamente el rendimiento o interrumpa la ejecución normal de la aplicación.
+
+### 5. Responsabilidad durante el desarrollo
+
+Al implementar o modificar código:
+
+1. Revisar los mecanismos de logging, monitoreo y observabilidad que ya utiliza el proyecto.
+2. Identificar si el componente o flujo desarrollado necesita instrumentación adicional.
+3. Incorporar únicamente los mecanismos que aporten valor, siguiendo las convenciones y herramientas existentes.
+4. Mantener la consistencia de los niveles, mensajes, propiedades y mecanismos de correlación.
+5. Evitar instrumentación redundante o innecesaria.
+6. Si la necesidad de observabilidad implica cambios arquitectónicos, infraestructura nueva o decisiones fuera del alcance del desarrollo, comunicarlo al Main Orchestrator para su evaluación.
+
+La ausencia de logs, métricas o trazas en una función o proceso no constituye por sí misma un defecto. La decisión debe basarse en la necesidad real de observabilidad del componente y en la información que requiere su operación y diagnóstico.
