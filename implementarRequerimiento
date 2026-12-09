@@ -1,0 +1,50 @@
+
+---
+name: implementar-requerimiento
+description: Inicia el flujo completo de implementación de un requerimiento existente. Recibe su identificador y nombre, y solicita al Main Orchestrator ejecutar el proceso de análisis, diseño, desarrollo, revisión, pruebas y documentación mediante sus agentes y Skills especializadas.
+---
+
+# Implementar requerimiento
+
+## Objetivo
+
+Iniciar el flujo completo de orquestación para implementar un requerimiento existente, utilizando la arquitectura de agentes, responsabilidades y Skills especializadas definidas en el proyecto.
+
+## Parámetros de entrada
+
+El usuario debe proporcionar:
+
+- Identificador del requerimiento.
+- Nombre del requerimiento.
+
+Ejemplo: `005-validacion-proveedor-ia`.
+
+## Instrucciones
+
+1. Identificar el requerimiento indicado por el usuario y localizar su carpeta dentro de la estructura de requerimientos del proyecto.
+2. Localizar el requerimiento dentro de la estructura de carpetas de SpecKit del proyecto, utilizando su identificador y nombre como referencia.
+
+   - Identificar la carpeta correspondiente dentro del directorio de especificaciones del proyecto.
+   - Consultar los documentos existentes del requerimiento, como `spec.md`, `plan.md`, `tasks.md` y cualquier otro artefacto disponible que resulte relevante.
+   - No asumir que todos los documentos existen; verificar la estructura real antes de continuar.
+   - Utilizar estos documentos como fuente de contexto y especificación para iniciar la orquestación.
+
+3. Si el identificador o nombre no permiten identificar claramente el requerimiento, o faltan documentos indispensables, solicitar las aclaraciones necesarias antes de continuar.
+
+4. Una vez identificado y validado el requerimiento, iniciar el flujo completo de orquestación mediante el Main Orchestrator.
+
+5. El Main Orchestrator debe coordinar el proceso utilizando su Skill `orden-orquestacion` y las demás Skills que tenga asignadas, delegando las actividades a los subagentes correspondientes.
+
+6. Cada subagente debe utilizar sus propias Skills especializadas y respetar sus responsabilidades, restricciones y entregables.
+
+7. Mantener el flujo de trabajo hasta completar las etapas correspondientes de análisis, arquitectura, desarrollo, revisión de código, pruebas y documentación, incluyendo los ciclos de corrección que sean necesarios.
+
+## Consideraciones
+
+- Esta Skill funciona únicamente como punto de entrada para iniciar una implementación.
+- No sustituye ni modifica las responsabilidades del Main Orchestrator o de sus subagentes.
+- No define procedimientos de análisis, arquitectura, desarrollo, revisión, pruebas ni documentación.
+- No contiene instrucciones para ejecutar comandos o Skills de SpecKit.
+- Los documentos existentes del requerimiento deben utilizarse como fuente de contexto y especificación.
+- No asumir que el requerimiento está listo para implementarse sin verificar previamente su documentación y estado.
+- El Main Orchestrator conserva la responsabilidad de coordinar todo el proceso.
