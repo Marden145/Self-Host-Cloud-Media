@@ -48,3 +48,5 @@ Ejemplo: `005-validacion-proveedor-ia`.
 - Los documentos existentes del requerimiento deben utilizarse como fuente de contexto y especificación.
 - No asumir que el requerimiento está listo para implementarse sin verificar previamente su documentación y estado.
 - El Main Orchestrator conserva la responsabilidad de coordinar todo el proceso.
+- No utilizar comandos, instrucciones ni Skills de SpecKit para ejecutar el proceso de implementación. SpecKit se utiliza únicamente como estructura documental y fuente de información del requerimiento.
+- La implementación debe realizarse exclusivamente mediante el flujo de orquestación definido en el proyecto y las Skills especializadas de cada agente.
